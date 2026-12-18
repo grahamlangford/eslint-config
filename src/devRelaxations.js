@@ -22,7 +22,6 @@ export const devRelaxations = {
     "@typescript-eslint/no-unsafe-member-access": "off",
     "@typescript-eslint/no-unsafe-return": "off",
 
-    // This code doesn't run in production.
     "security/detect-child-process": "off",
     "security/detect-non-literal-regexp": "off",
     "security/detect-non-literal-require": "off",

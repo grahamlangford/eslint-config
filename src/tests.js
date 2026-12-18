@@ -1,6 +1,6 @@
 import { devRelaxations } from "./devRelaxations.js";
 
-/** Default globs for test files. Re-scope with `{ files, extends: [tests] }`. */
+/** Default globs for test files. Wrapping with `extends` only narrows them; map `files` to replace them. */
 export const testFiles = [
   "**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
   "**/__tests__/**",

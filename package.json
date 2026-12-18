@@ -1,7 +1,7 @@
 {
   "name": "@grahamlangford/eslint-config",
   "version": "0.1.0",
-  "description": "Opt-in ESLint flat-config presets: base, typescript, react, astro, node, security, opinionated, tests, playwright and scripts.",
+  "description": "Opt-in ESLint flat-config presets: base, typescript, react, astro, node, security, opinionated, tests, tests-vitest, playwright and scripts.",
   "keywords": [
     "eslint",
     "eslintconfig",
@@ -30,7 +30,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.22.2 || >=24.15.0"
   },
   "scripts": {
     "lint": "eslint .",
@@ -57,7 +57,7 @@
     "typescript-eslint": "8.76.0"
   },
   "peerDependencies": {
-    "eslint": "^10.0.0",
+    "eslint": "^10.4.0",
     "typescript": ">=5.0.0 <6.1.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",

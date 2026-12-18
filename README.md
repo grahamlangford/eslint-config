@@ -2,7 +2,7 @@
 
 ESLint flat-config presets that a project opts into one concern at a time. Each preset is a plain array of config objects, imported from its own subpath, so a project only installs and loads the plugins for the presets it uses.
 
-Requires ESLint 10 and Node 22.12 or later.
+Requires ESLint 10.4 or later, and Node `^22.22.2` or `>=24.15.0`. `/astro` needs Node `^22.22.3`, `^24.16.0` or `>=26.3.0`.
 
 ## Presets
 
@@ -20,7 +20,7 @@ Requires ESLint 10 and Node 22.12 or later.
 | `/playwright` | Playwright's recommended set, stricter matchers, a ban on unconditional skips, `no-hooks` | `eslint-plugin-playwright` |
 | `/scripts` | Relaxations for `scripts/**` and `**/*.config.*` | none |
 
-Unicorn's style rules, such as `no-array-reduce`, aren't in any preset. Taste rules that need a framework plugin, such as `react/forbid-elements` and `playwright/no-hooks`, live in that framework's preset.
+Unicorn's style rules, such as `no-array-reduce`, aren't in any preset, apart from `filename-case` and `name-replacements` in `/opinionated`. Taste rules that need a framework plugin, such as `react/forbid-elements` and `playwright/no-hooks`, live in that framework's preset.
 
 ## Usage
 
@@ -69,10 +69,12 @@ A rule's options replace earlier ones instead of merging, and a later config win
 
 ### Choosing files
 
-`node` applies everywhere unless you scope it. `tests`, `tests-vitest`, `playwright` and `scripts` have default globs. To change any of them, wrap the preset:
+`node` applies everywhere unless you scope it with `{ files, extends: [node] }`.
+
+`tests`, `tests-vitest`, `playwright` and `scripts` have default globs. Wrapping one of them with `extends` only narrows those defaults, because ESLint keeps the files that match both. To replace them, map the preset's `files`:
 
 ```js
-{ files: ["e2e/**/*.ts"], extends: [playwright] }
+...playwright.map((config) => ({ ...config, files: ["tests/e2e/**/*.ts"] })),
 ```
 
 The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` from `/playwright` and `scriptFiles` from `/scripts`.
@@ -80,7 +82,8 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 ### Things to know
 
 - `/react` sets `no-restricted-syntax` to ban `dangerouslySetInnerHTML`. A project that sets its own `no-restricted-syntax` replaces that ban, so restate it there.
-- `eslint-plugin-react` 7.37.5 calls context methods that ESLint 10 removed, so `/react` wraps it with `@eslint/compat`'s `fixupPluginRules`.
+- `eslint-plugin-react` 7.37.5 calls context methods that ESLint 10 removed, so `/react` wraps its configs with `@eslint/compat`'s `fixupConfigRules`.
+- `/tests-vitest` needs TypeScript 6, because `@vitest/eslint-plugin` requires it.
 - `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig.
 - Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
 

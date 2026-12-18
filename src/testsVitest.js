@@ -2,7 +2,7 @@ import vitest from "@vitest/eslint-plugin";
 
 import { testFiles } from "./tests.js";
 
-/** Vitest's recommended set plus stricter rules. Re-scope with `{ files, extends: [testsVitest] }`. */
+/** Vitest's recommended set plus stricter rules. Uses the tests preset's globs. */
 const testsVitest = [
   {
     ...vitest.configs.recommended,
@@ -24,7 +24,7 @@ const testsVitest = [
       "vitest/prefer-to-be": "error",
       "vitest/prefer-to-contain": "error",
       "vitest/prefer-to-have-length": "error",
-      // A skipped or commented-out test turns a red run green.
+      // Same reason as playwright/no-skipped-test.
       "vitest/no-commented-out-tests": "error",
       "vitest/no-disabled-tests": "error",
     },

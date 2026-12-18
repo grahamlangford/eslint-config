@@ -1,4 +1,4 @@
-export const total = [1, 2, 3].reduce((sum, x) => sum + x, 0);
+export const copy = [1, 2, 3].reduce((list, x) => { list.push(x); return list; }, []);
 
 export function check(value) {
   if (value == 1) {

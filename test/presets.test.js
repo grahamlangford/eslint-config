@@ -18,7 +18,7 @@ import typescript from "../src/typescript.js";
 
 const cwd = fileURLToPath(new URL("fixture", import.meta.url));
 
-// The order the README documents: relaxation presets come after opinionated.
+// Relaxation presets come after opinionated, as the README requires.
 const allPresets = [
   ...base,
   ...typescript,

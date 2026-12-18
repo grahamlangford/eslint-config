@@ -1,6 +1,6 @@
 import { devRelaxations } from "./devRelaxations.js";
 
-/** Default globs for scripts and tool config files. Re-scope with `{ files, extends: [scripts] }`. */
+/** Default globs for scripts and tool config files. Wrapping with `extends` only narrows them; map `files` to replace them. */
 export const scriptFiles = ["scripts/**", "**/*.config.*"];
 
 const scripts = [
