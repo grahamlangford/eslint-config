@@ -29,8 +29,7 @@ const base = [
       unicorn,
     },
     rules: {
-      // Both `== null` (the nullish check) and `=== null` stay allowed.
-      eqeqeq: ["error", "always", { null: "ignore" }],
+      eqeqeq: ["error", "always"],
       "preserve-caught-error": "error",
       "no-duplicate-imports": ["error", { allowSeparateTypeImports: true }],
       "no-console": "error",

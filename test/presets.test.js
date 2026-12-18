@@ -56,10 +56,10 @@ describe("presets on ESLint 10", () => {
     assert.ok(!ids.has("unicorn/no-array-reduce"));
   });
 
-  it("base allows both === null and == null", async () => {
+  it("base forbids == null as well as == 1", async () => {
     const [result] = await eslint.lintFiles(["src/base-bad.js"]);
     const eqeqeq = result.messages.filter((m) => m.ruleId === "eqeqeq");
-    assert.deepEqual(eqeqeq.map((m) => m.line), [4]);
+    assert.deepEqual(eqeqeq.map((m) => m.line), [4, 13]);
   });
 
   it("security flags HTML sinks and eval", async () => {
