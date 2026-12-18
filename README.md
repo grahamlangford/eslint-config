@@ -1,0 +1,100 @@
+# @grahamlangford/eslint-config
+
+ESLint flat-config presets that a project opts into one concern at a time. Each preset is a plain array of config objects, imported from its own subpath, so a project only installs and loads the plugins for the presets it uses.
+
+Requires ESLint 10 and Node 22.12 or later.
+
+## Presets
+
+| Import | What it holds | Extra packages to install |
+|---|---|---|
+| `@grahamlangford/eslint-config` | `base`: core correctness rules, promise, import-x, regexp, a few sonarjs rules, unicorn's bug-catching rules, and checks on `eslint-disable` comments | none |
+| `/typescript` | typescript-eslint `strictTypeChecked` with tuned options, and a ban on disabling the type-safety rules | `typescript` (`<6.1`) |
+| `/react` | eslint-plugin-react, react-hooks, you-might-not-need-an-effect, jsx-a11y strict, a `dangerouslySetInnerHTML` ban, React taste rules | `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-jsx-a11y`, `@shopify/eslint-plugin` |
+| `/astro` | eslint-plugin-astro with jsx-a11y strict and a `set:html` ban. Needs `/typescript` | `eslint-plugin-astro`, `eslint-plugin-jsx-a11y` |
+| `/node` | eslint-plugin-n rules and Node globals, for code that runs on Node | none |
+| `/security` | no-unsanitized, eslint-plugin-security without its noisiest rules, and the eval bans | none |
+| `/opinionated` | Taste that needs no framework plugin: complexity caps, `curly`, `prefer-await-to-then`, `filename-case`, `name-replacements`, JSDoc format | none |
+| `/tests` | Runner-neutral relaxations for test files | none |
+| `/tests-vitest` | Vitest's recommended set, plus bans on skipped and commented-out tests | `@vitest/eslint-plugin` |
+| `/playwright` | Playwright's recommended set, stricter matchers, a ban on unconditional skips, `no-hooks` | `eslint-plugin-playwright` |
+| `/scripts` | Relaxations for `scripts/**` and `**/*.config.*` | none |
+
+Unicorn's style rules, such as `no-array-reduce`, aren't in any preset. Taste rules that need a framework plugin, such as `react/forbid-elements` and `playwright/no-hooks`, live in that framework's preset.
+
+## Usage
+
+```sh
+pnpm add -D eslint @grahamlangford/eslint-config
+```
+
+```js
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import base from "@grahamlangford/eslint-config";
+import astro from "@grahamlangford/eslint-config/astro";
+import node from "@grahamlangford/eslint-config/node";
+import opinionated from "@grahamlangford/eslint-config/opinionated";
+import playwright from "@grahamlangford/eslint-config/playwright";
+import react from "@grahamlangford/eslint-config/react";
+import scripts from "@grahamlangford/eslint-config/scripts";
+import security from "@grahamlangford/eslint-config/security";
+import tests from "@grahamlangford/eslint-config/tests";
+import typescript from "@grahamlangford/eslint-config/typescript";
+
+export default defineConfig(
+  { ignores: ["dist/**"] },
+  base,
+  typescript,
+  { languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
+  react,
+  astro,
+  security,
+  opinionated,
+  { files: ["scripts/**"], extends: [node] },
+  tests,
+  playwright,
+  scripts,
+);
+```
+
+### Order matters
+
+A rule's options replace earlier ones instead of merging, and a later config wins.
+
+1. `base` first. The other presets assume its plugins are registered.
+2. `typescript`, then the one-line `tsconfigRootDir` block, then framework presets.
+3. `security`, then `opinionated`.
+4. `tests`, `tests-vitest`, `playwright` and `scripts` last. They turn rules off for their files, so anything after them would turn those rules back on.
+
+### Choosing files
+
+`node` applies everywhere unless you scope it. `tests`, `tests-vitest`, `playwright` and `scripts` have default globs. To change any of them, wrap the preset:
+
+```js
+{ files: ["e2e/**/*.ts"], extends: [playwright] }
+```
+
+The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` from `/playwright` and `scriptFiles` from `/scripts`.
+
+### Things to know
+
+- `/react` sets `no-restricted-syntax` to ban `dangerouslySetInnerHTML`. A project that sets its own `no-restricted-syntax` replaces that ban, so restate it there.
+- `eslint-plugin-react` 7.37.5 calls context methods that ESLint 10 removed, so `/react` wraps it with `@eslint/compat`'s `fixupPluginRules`.
+- `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig.
+- Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
+
+## Development
+
+```sh
+pnpm test          # lint fixtures with every preset and compare resolved rules to snapshots
+pnpm test:update   # rewrite the snapshots after an intended rule change
+pnpm lint          # lint this repo with its own presets
+pnpm inspect       # browse the resolved config in @eslint/config-inspector
+```
+
+A changed snapshot in `test/presets.test.js.snapshot` shows exactly which rules a change turns on, off or retunes.
+
+## License
+
+MIT

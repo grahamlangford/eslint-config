@@ -1,0 +1,113 @@
+{
+  "name": "@grahamlangford/eslint-config",
+  "version": "0.1.0",
+  "description": "Opt-in ESLint flat-config presets: base, typescript, react, astro, node, security, opinionated, tests, playwright and scripts.",
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "eslint-config",
+    "flat-config"
+  ],
+  "license": "MIT",
+  "author": "Graham Langford",
+  "repository": "github:grahamlangford/eslint-config",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/base.js",
+    "./typescript": "./src/typescript.js",
+    "./react": "./src/react.js",
+    "./astro": "./src/astro.js",
+    "./node": "./src/node.js",
+    "./security": "./src/security.js",
+    "./opinionated": "./src/opinionated.js",
+    "./tests": "./src/tests.js",
+    "./tests-vitest": "./src/testsVitest.js",
+    "./playwright": "./src/playwright.js",
+    "./scripts": "./src/scripts.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "test:update": "node --test --test-update-snapshots test/*.test.js",
+    "inspect": "npx @eslint/config-inspector"
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-import-x": "4.20.3",
+    "eslint-plugin-jsdoc": "65.8.6",
+    "eslint-plugin-n": "18.6.0",
+    "eslint-plugin-no-unsanitized": "4.1.5",
+    "eslint-plugin-no-use-extend-native": "0.7.3",
+    "eslint-plugin-promise": "7.3.0",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "eslint-plugin-unicorn": "81.0.2",
+    "globals": "17.15.0",
+    "typescript-eslint": "8.76.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": ">=5.0.0 <6.1.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-you-might-not-need-an-effect": "^1.4.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "@shopify/eslint-plugin": "^50.0.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-playwright": "^2.12.3",
+    "@vitest/eslint-plugin": "^1.6.28"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    },
+    "eslint-plugin-react": {
+      "optional": true
+    },
+    "eslint-plugin-react-hooks": {
+      "optional": true
+    },
+    "eslint-plugin-react-you-might-not-need-an-effect": {
+      "optional": true
+    },
+    "eslint-plugin-jsx-a11y": {
+      "optional": true
+    },
+    "@shopify/eslint-plugin": {
+      "optional": true
+    },
+    "eslint-plugin-astro": {
+      "optional": true
+    },
+    "eslint-plugin-playwright": {
+      "optional": true
+    },
+    "@vitest/eslint-plugin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@shopify/eslint-plugin": "50.0.0",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-playwright": "2.12.3",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-you-might-not-need-an-effect": "1.4.0",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "pnpm@12.28.0"
+}

@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Plugins are pinned exactly, so every bump arrives as a PR whose snapshot diff shows the rule changes.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      eslint-plugins:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,144 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { ESLint } from "eslint";
+
+import base from "../src/base.js";
+import astro from "../src/astro.js";
+import node from "../src/node.js";
+import opinionated from "../src/opinionated.js";
+import playwright from "../src/playwright.js";
+import react from "../src/react.js";
+import scripts from "../src/scripts.js";
+import security from "../src/security.js";
+import tests from "../src/tests.js";
+import testsVitest from "../src/testsVitest.js";
+import typescript from "../src/typescript.js";
+
+const cwd = fileURLToPath(new URL("fixture", import.meta.url));
+
+// The order the README documents: relaxation presets come after opinionated.
+const allPresets = [
+  ...base,
+  ...typescript,
+  { languageOptions: { parserOptions: { tsconfigRootDir: cwd } } },
+  ...react,
+  ...astro,
+  ...node,
+  ...security,
+  ...opinionated,
+  ...tests,
+  ...testsVitest,
+  ...playwright,
+  ...scripts,
+];
+
+const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
+
+async function ruleIds(file) {
+  const [result] = await eslint.lintFiles([file]);
+  const fatal = result.messages.filter((m) => m.fatal || !m.ruleId);
+  assert.deepEqual(fatal, [], `parse or load failure in ${file}`);
+  return new Set(result.messages.map((m) => m.ruleId));
+}
+
+function assertFires(ids, expected) {
+  for (const rule of expected) {
+    assert.ok(ids.has(rule), `expected ${rule}; got ${[...ids].join(", ")}`);
+  }
+}
+
+describe("presets on ESLint 10", () => {
+  it("base catches bugs but allows reduce", async () => {
+    const ids = await ruleIds("src/base-bad.js");
+    assertFires(ids, ["eqeqeq", "unicorn/error-message", "unicorn/no-thenable"]);
+    assert.ok(!ids.has("unicorn/no-array-reduce"));
+  });
+
+  it("base allows both === null and == null", async () => {
+    const [result] = await eslint.lintFiles(["src/base-bad.js"]);
+    const eqeqeq = result.messages.filter((m) => m.ruleId === "eqeqeq");
+    assert.deepEqual(eqeqeq.map((m) => m.line), [4]);
+  });
+
+  it("security flags HTML sinks and eval", async () => {
+    assertFires(await ruleIds("src/security-bad.js"), ["no-unsanitized/property", "no-eval"]);
+  });
+
+  it("typescript runs type-aware rules", async () => {
+    assertFires(await ruleIds("src/ts-bad.ts"), [
+      "@typescript-eslint/no-explicit-any",
+      "@typescript-eslint/no-floating-promises",
+    ]);
+  });
+
+  it("react runs every React plugin", async () => {
+    assertFires(await ruleIds("src/ReactBad.tsx"), [
+      "react/forbid-elements",
+      "react/no-array-index-key",
+      "jsx-a11y/alt-text",
+      "no-restricted-syntax",
+      "react-you-might-not-need-an-effect/no-derived-state",
+      "@shopify/react-hooks-strict-return",
+    ]);
+  });
+
+  it("astro bans set:html and checks accessibility", async () => {
+    assertFires(await ruleIds("src/AstroBad.astro"), [
+      "astro/no-set-html-directive",
+      "astro/jsx-a11y/alt-text",
+    ]);
+  });
+
+  it("playwright bans unconditional skips, title queries and hooks", async () => {
+    assertFires(await ruleIds("src/login.spec.ts"), [
+      "playwright/no-skipped-test",
+      "playwright/no-get-by-title",
+      "playwright/no-hooks",
+    ]);
+  });
+
+  it("tests-vitest bans disabled tests and enforces it()", async () => {
+    assertFires(await ruleIds("src/math.test.ts"), [
+      "vitest/no-disabled-tests",
+      "vitest/consistent-test-it",
+    ]);
+  });
+
+  it("node flags callback fs APIs", async () => {
+    assertFires(await ruleIds("src/node-bad.js"), ["n/prefer-promises/fs"]);
+  });
+
+  it("opinionated caps parameters and requires braces", async () => {
+    assertFires(await ruleIds("src/opinionated-bad.js"), ["max-params", "curly"]);
+  });
+
+  it("scripts may log to the console", async () => {
+    assert.ok(!(await ruleIds("scripts/build.js")).has("no-console"));
+  });
+});
+
+describe("resolved rules", () => {
+  // A changed snapshot shows exactly which rules a release turns on, off or retunes.
+  const files = {
+    js: "src/base-bad.js",
+    ts: "src/ts-bad.ts",
+    tsx: "src/ReactBad.tsx",
+    astro: "src/AstroBad.astro",
+    vitest: "src/math.test.ts",
+    playwright: "src/login.spec.ts",
+    script: "scripts/build.js",
+  };
+  for (const [kind, file] of Object.entries(files)) {
+    it(`for a ${kind} file`, async (t) => {
+      const { rules } = await eslint.calculateConfigForFile(file);
+      const active = Object.fromEntries(
+        Object.entries(rules)
+          .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) !== 0)
+          .sort(([a], [b]) => a.localeCompare(b)),
+      );
+      t.assert.snapshot(active);
+    });
+  }
+});
