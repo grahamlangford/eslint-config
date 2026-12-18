@@ -12,7 +12,7 @@ const testsVitest = [
   {
     name: "@grahamlangford/tests-vitest/rules",
     files: testFiles,
-    languageOptions: { globals: { ...vitest.configs.env.languageOptions.globals } },
+    languageOptions: vitest.configs.env.languageOptions,
     rules: {
       "vitest/expect-expect": "error",
       // A bare toThrow() passes on any error, so require a message or class.

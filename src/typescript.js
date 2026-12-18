@@ -1,7 +1,7 @@
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
 import tseslint from "typescript-eslint";
 
-const tsFiles = ["**/*.{ts,tsx,mts,cts}"];
+import { jsFiles, tsFiles } from "./globs.js";
 
 /**
  * typescript-eslint's strictTypeChecked with tuned options. The project adds
@@ -80,7 +80,7 @@ const typescriptPreset = [
     // Plain JS files usually sit outside the tsconfig, so they get no type-aware rules.
     ...tseslint.configs.disableTypeChecked,
     name: "@grahamlangford/typescript/js-untyped",
-    files: ["**/*.{js,jsx,mjs,cjs}"],
+    files: jsFiles,
   },
 ];
 

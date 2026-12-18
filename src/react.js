@@ -1,30 +1,28 @@
-import { fixupPluginRules } from "@eslint/compat";
+import { fixupConfigRules } from "@eslint/compat";
 import shopify from "@shopify/eslint-plugin";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactPlugin from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import noEffect from "eslint-plugin-react-you-might-not-need-an-effect";
 
-// eslint-plugin-react 7.37.5 still calls context methods ESLint 10 removed.
-const react = fixupPluginRules(reactPlugin);
-const withReact = (config) => ({ ...config, plugins: { ...config.plugins, react } });
+import { jsFiles, tsFiles } from "./globs.js";
 
-const files = ["**/*.{js,jsx,mjs,ts,tsx,mts}"];
+const files = [...jsFiles, ...tsFiles];
 const scope = (config, name) => ({ ...config, name, files });
+// eslint-plugin-react 7.37.5 still calls context methods ESLint 10 removed.
+const fixReact = (config) => fixupConfigRules(config)[0];
 
 /** React, hooks, effects and accessibility, plus React's raw-HTML ban and React taste rules. */
 const reactPreset = [
-  scope(withReact(reactPlugin.configs.flat.recommended), "@grahamlangford/react/react-recommended"),
-  scope(withReact(reactPlugin.configs.flat["jsx-runtime"]), "@grahamlangford/react/jsx-runtime"),
+  scope(fixReact(reactPlugin.configs.flat.recommended), "@grahamlangford/react/react-recommended"),
+  scope(fixReact(reactPlugin.configs.flat["jsx-runtime"]), "@grahamlangford/react/jsx-runtime"),
   scope(reactHooks.configs.flat.recommended, "@grahamlangford/react/hooks-recommended"),
   scope(jsxA11y.flatConfigs.strict, "@grahamlangford/react/jsx-a11y-strict"),
+  scope(noEffect.configs.strict, "@grahamlangford/react/no-effect-strict"),
   {
     name: "@grahamlangford/react/rules",
     files,
-    plugins: {
-      "@shopify": shopify,
-      "react-you-might-not-need-an-effect": noEffect,
-    },
+    plugins: { "@shopify": shopify },
     settings: { react: { version: "detect" } },
     rules: {
       "react/prop-types": "off",
@@ -33,13 +31,6 @@ const reactPreset = [
       "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
       "react/jsx-no-useless-fragment": ["error", { allowExpressions: true }],
       "react-hooks/exhaustive-deps": "error",
-
-      ...Object.fromEntries(
-        Object.keys(noEffect.rules).map((rule) => [
-          `react-you-might-not-need-an-effect/${rule}`,
-          "error",
-        ]),
-      ),
 
       // React's raw-HTML way in. Matches the name wherever it appears.
       // A project's own no-restricted-syntax replaces this one, so restate it there.

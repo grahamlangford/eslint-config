@@ -6,7 +6,7 @@ const nodePreset = [
   {
     name: "@grahamlangford/node/rules",
     plugins: { n },
-    languageOptions: { globals: { ...globals.node } },
+    languageOptions: { globals: globals.node },
     rules: {
       "n/no-deprecated-api": "error",
       "n/no-path-concat": "error",

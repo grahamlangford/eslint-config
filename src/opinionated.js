@@ -3,21 +3,23 @@ import jsdoc from "eslint-plugin-jsdoc";
 import promise from "eslint-plugin-promise";
 import unicorn from "eslint-plugin-unicorn";
 
+import { jsFiles, tsFiles } from "./globs.js";
+
 /**
- * Matters of taste that need no framework plugin. Put it last: a rule's
- * options replace earlier ones instead of merging.
+ * Matters of taste that need no framework plugin. Put it after the framework
+ * presets and before tests, playwright and scripts, which relax some of its rules.
  */
 const opinionated = [
   {
     ...jsdoc.configs["flat/recommended-typescript-error"],
     name: "@grahamlangford/opinionated/jsdoc-ts",
-    files: ["**/*.{ts,tsx,mts,cts,astro}"],
+    files: [...tsFiles, "**/*.astro"],
   },
   {
     // JS files carry their types in JSDoc, so @type and @typedef are allowed there.
     ...jsdoc.configs["flat/recommended-typescript-flavor-error"],
     name: "@grahamlangford/opinionated/jsdoc-js",
-    files: ["**/*.{js,jsx,mjs,cjs}"],
+    files: jsFiles,
   },
   {
     name: "@grahamlangford/opinionated/rules",

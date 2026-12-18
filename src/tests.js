@@ -1,4 +1,4 @@
-import { devRelaxations } from "./scripts.js";
+import { devRelaxations } from "./devRelaxations.js";
 
 /** Default globs for test files. Re-scope with `{ files, extends: [tests] }`. */
 export const testFiles = [

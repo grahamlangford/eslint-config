@@ -36,8 +36,16 @@ const allPresets = [
 
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
 
+const results = new Map();
+async function lint(file) {
+  if (!results.has(file)) {
+    results.set(file, (async () => (await eslint.lintFiles([file]))[0])());
+  }
+  return results.get(file);
+}
+
 async function ruleIds(file) {
-  const [result] = await eslint.lintFiles([file]);
+  const result = await lint(file);
   const fatal = result.messages.filter((m) => m.fatal || !m.ruleId);
   assert.deepEqual(fatal, [], `parse or load failure in ${file}`);
   return new Set(result.messages.map((m) => m.ruleId));
@@ -57,7 +65,7 @@ describe("presets on ESLint 10", () => {
   });
 
   it("base forbids == null as well as == 1", async () => {
-    const [result] = await eslint.lintFiles(["src/base-bad.js"]);
+    const result = await lint("src/base-bad.js");
     const eqeqeq = result.messages.filter((m) => m.ruleId === "eqeqeq");
     assert.deepEqual(eqeqeq.map((m) => m.line), [4, 13]);
   });
