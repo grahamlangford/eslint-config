@@ -50,7 +50,7 @@ jobs:
       matrix:
         include:
           - peers: floor
-            node-version: 22.22.2 # the engines floor
+            node-version: 22.22.3 # the lowest Node every preset supports
           - peers: latest
             node-version: 24
     steps:
