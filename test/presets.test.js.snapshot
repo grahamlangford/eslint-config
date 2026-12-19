@@ -2729,6 +2729,9 @@ exports[`resolved rules > for a playwright file 1`] = `
   "@typescript-eslint/no-confusing-void-expression": [
     2
   ],
+  "@typescript-eslint/no-deprecated": [
+    2
+  ],
   "@typescript-eslint/no-duplicate-enum-values": [
     2
   ],
@@ -2809,6 +2812,9 @@ exports[`resolved rules > for a playwright file 1`] = `
     2
   ],
   "@typescript-eslint/no-unnecessary-boolean-literal-compare": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-condition": [
     2
   ],
   "@typescript-eslint/no-unnecessary-template-expression": [
@@ -4265,114 +4271,6 @@ exports[`resolved rules > for a playwright file 1`] = `
     2,
     {
       "requireStringLiterals": false
-    }
-  ],
-  "vitest/consistent-test-it": [
-    2,
-    {
-      "fn": "it"
-    }
-  ],
-  "vitest/expect-expect": [
-    2,
-    {
-      "assertFunctionNames": [
-        "expect",
-        "assert"
-      ],
-      "additionalTestBlockFunctions": []
-    }
-  ],
-  "vitest/no-commented-out-tests": [
-    2
-  ],
-  "vitest/no-conditional-expect": [
-    2,
-    {
-      "expectAssertions": false
-    }
-  ],
-  "vitest/no-disabled-tests": [
-    2
-  ],
-  "vitest/no-focused-tests": [
-    2,
-    {
-      "fixable": true
-    }
-  ],
-  "vitest/no-identical-title": [
-    2
-  ],
-  "vitest/no-import-node-test": [
-    2
-  ],
-  "vitest/no-interpolation-in-snapshots": [
-    2
-  ],
-  "vitest/no-mocks-import": [
-    2
-  ],
-  "vitest/no-standalone-expect": [
-    2,
-    {
-      "additionalTestBlockFunctions": []
-    }
-  ],
-  "vitest/no-test-prefixes": [
-    2
-  ],
-  "vitest/no-unneeded-async-expect-function": [
-    2
-  ],
-  "vitest/prefer-called-exactly-once-with": [
-    2
-  ],
-  "vitest/prefer-to-be": [
-    2
-  ],
-  "vitest/prefer-to-contain": [
-    2
-  ],
-  "vitest/prefer-to-have-length": [
-    2
-  ],
-  "vitest/require-local-test-context-for-concurrent-snapshots": [
-    2
-  ],
-  "vitest/require-to-throw-message": [
-    2
-  ],
-  "vitest/require-top-level-describe": [
-    2,
-    {
-      "maxNumberOfTopLevelDescribes": null
-    }
-  ],
-  "vitest/valid-describe-callback": [
-    2
-  ],
-  "vitest/valid-expect": [
-    2,
-    {
-      "alwaysAwait": false,
-      "asyncMatchers": [
-        "toReject",
-        "toResolve"
-      ],
-      "minArgs": 1,
-      "maxArgs": 1
-    }
-  ],
-  "vitest/valid-expect-in-promise": [
-    2
-  ],
-  "vitest/valid-title": [
-    2,
-    {
-      "ignoreTypeOfDescribeName": false,
-      "allowArguments": false,
-      "disallowedWords": []
     }
   ]
 }

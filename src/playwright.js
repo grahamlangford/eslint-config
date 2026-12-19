@@ -1,10 +1,20 @@
 import playwright from "eslint-plugin-playwright";
 
-/** Default globs for Playwright specs. Re-scope as for `testFiles`. */
-export const playwrightFiles = ["**/*.spec.{ts,js}", "e2e/**"];
+import { devRelaxations } from "./devRelaxations.js";
+
+/**
+ * Default globs for Playwright specs. Re-scope as for `testFiles`.
+ * They skip `*.spec.*`, which Vitest also runs by default.
+ */
+export const playwrightFiles = ["e2e/**", "**/*.e2e.{ts,js}"];
 
 /** Playwright's recommended set, stricter matchers and a ban on unconditional skips. */
 const playwrightPreset = [
+  {
+    ...devRelaxations,
+    name: "@grahamlangford/playwright/relaxations",
+    files: playwrightFiles,
+  },
   {
     ...playwright.configs["flat/recommended"],
     name: "@grahamlangford/playwright/recommended",

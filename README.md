@@ -17,7 +17,7 @@ Requires ESLint 10.4 or later, and Node `^22.22.2` or `>=24.15.0`. `/astro` need
 | `/opinionated` | Taste that needs no framework plugin: complexity caps, `curly`, `prefer-await-to-then`, `filename-case`, `name-replacements`, JSDoc format | none |
 | `/tests` | Runner-neutral relaxations for test files | none |
 | `/tests-vitest` | Vitest's recommended set, plus bans on skipped and commented-out tests | `@vitest/eslint-plugin` |
-| `/playwright` | Playwright's recommended set, stricter matchers, a ban on unconditional skips, `no-hooks` | `eslint-plugin-playwright` |
+| `/playwright` | For `e2e/**` and `*.e2e.{ts,js}`: Playwright's recommended set, stricter matchers, a ban on unconditional skips, `no-hooks` | `eslint-plugin-playwright` |
 | `/scripts` | Relaxations for `scripts/**` and `**/*.config.*` | none |
 
 Unicorn's style rules, such as `no-array-reduce`, aren't in any preset, apart from `filename-case` and `name-replacements` in `/opinionated`. Taste rules that need a framework plugin, such as `react/forbid-elements` and `playwright/no-hooks`, live in that framework's preset.

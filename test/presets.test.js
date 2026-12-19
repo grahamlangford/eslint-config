@@ -101,11 +101,17 @@ describe("presets on ESLint 10", () => {
   });
 
   it("playwright bans unconditional skips, title queries and hooks", async () => {
-    assertFires(await ruleIds("src/login.spec.ts"), [
+    assertFires(await ruleIds("src/login.e2e.ts"), [
       "playwright/no-skipped-test",
       "playwright/no-get-by-title",
       "playwright/no-hooks",
     ]);
+  });
+
+  it("playwright leaves Vitest *.spec files alone", async () => {
+    const ids = await ruleIds("src/sum.spec.ts");
+    const playwrightIds = [...ids].filter((id) => id.startsWith("playwright/"));
+    assert.deepEqual(playwrightIds, []);
   });
 
   it("tests-vitest bans disabled tests and enforces it()", async () => {
@@ -136,7 +142,7 @@ describe("resolved rules", () => {
     tsx: "src/ReactBad.tsx",
     astro: "src/AstroBad.astro",
     vitest: "src/math.test.ts",
-    playwright: "src/login.spec.ts",
+    playwright: "src/login.e2e.ts",
     script: "scripts/build.js",
   };
   for (const [kind, file] of Object.entries(files)) {
