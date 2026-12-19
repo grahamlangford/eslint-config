@@ -129,7 +129,7 @@ describe("presets on ESLint 10", () => {
 });
 
 describe("resolved rules", () => {
-  // A changed snapshot shows exactly which rules a release turns on, off or retunes.
+  // A changed snapshot shows which rules a change turns on, off or retunes for each fixture kind.
   const files = {
     js: "src/base-bad.js",
     ts: "src/ts-bad.ts",

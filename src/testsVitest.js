@@ -23,7 +23,7 @@ const testsVitest = [
       "vitest/prefer-to-be": "error",
       "vitest/prefer-to-contain": "error",
       "vitest/prefer-to-have-length": "error",
-      // Any skip, even a conditional one, and any commented-out test hides a failure.
+      // .skip and ctx.skip() fail even with a condition; skipIf and runIf stay allowed.
       "vitest/no-commented-out-tests": "error",
       "vitest/no-disabled-tests": "error",
     },
