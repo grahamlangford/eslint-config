@@ -63,6 +63,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
+          cache: pnpm
       - run: pnpm pack --pack-destination "$RUNNER_TEMP"
       - run: node scripts/consumerCheck.mjs "$RUNNER_TEMP"/*.tgz "$PEERS"
         env:

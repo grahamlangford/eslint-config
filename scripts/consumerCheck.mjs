@@ -27,59 +27,39 @@ function fail(message) {
   process.exit(1);
 }
 
-// 1. The tarball holds exactly the published files, and every export target is among them.
+// 1. The tarball holds only the files package.json publishes. publint checks the export targets.
 const packed = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
   .split("\n")
   .filter(Boolean)
   .map((entry) => entry.replace(/^package\//, ""));
+const alwaysPacked = new Set(["package.json", "README.md", "LICENSE"]);
 const unexpected = packed.filter(
-  (file) => !/^(?:package\.json|README\.md|LICENSE|src\/[\w-]+\.js)$/.test(file),
+  (file) => !alwaysPacked.has(file) && !packageJson.files.some((entry) => file.startsWith(`${entry}/`)),
 );
 if (unexpected.length > 0) {
   fail(`unexpected files in tarball: ${unexpected.join(", ")}`);
 }
-for (const target of Object.values(packageJson.exports)) {
-  if (!packed.includes(target.replace(/^\.\//, ""))) {
-    fail(`export target missing from tarball: ${target}`);
-  }
-}
 
 // 2. A scratch project with the fixture and every peer installed.
-// The lowest published version in the range: a range's own lower bound may never have been released.
-function floorOf(name, range) {
-  const versions = JSON.parse(
-    execFileSync("npm", ["view", `${name}@${range}`, "version", "--json"], { encoding: "utf8" }),
-  );
-  const floor = [versions].flat()[0];
-  if (!floor) {
-    fail(`no published version of ${name} matches "${range}"`);
-  }
-  return floor;
-}
-
 // realpath, because ESLint reports real paths and macOS puts tmpdir behind a symlink.
 const directory = realpathSync(mkdtempSync(path.join(tmpdir(), "eslint-config-consumer-")));
 const fixture = path.join(root, "test", "fixture");
-for (const entry of ["src", "scripts", "tsconfig.json"]) {
+const fixtureDirectories = ["src", "scripts"];
+for (const entry of [...fixtureDirectories, "tsconfig.json"]) {
   cpSync(path.join(fixture, entry), path.join(directory, entry), { recursive: true });
 }
 
 const dependencies = { [packageJson.name]: `file:${tarball}` };
-for (const [name, range] of Object.entries(packageJson.peerDependencies)) {
-  dependencies[name] = variant === "floor" ? floorOf(name, range) : range;
-}
+Object.assign(dependencies, packageJson.peerDependencies);
 writeFileSync(
   path.join(directory, "package.json"),
   JSON.stringify({ name: "consumer", private: true, type: "module", dependencies }, null, 2),
 );
 
+// package.json lists the exports in the order the README says to apply the presets.
 const subpaths = Object.keys(packageJson.exports).filter((key) => key !== "./package.json");
-const order = [".", "./typescript", "./react", "./astro", "./node", "./security", "./opinionated", "./tests", "./tests-vitest", "./playwright", "./scripts"];
-if (order.length !== subpaths.length || !subpaths.every((key) => order.includes(key))) {
-  fail(`the preset order here does not match package.json exports: ${subpaths.join(", ")}`);
-}
-const imports = order.map((key, i) => `import p${i} from "${path.posix.join(packageJson.name, key)}";`);
-const spread = order.map((key, i) =>
+const imports = subpaths.map((key, i) => `import p${i} from "${path.posix.join(packageJson.name, key)}";`);
+const spread = subpaths.map((key, i) =>
   key === "./typescript"
     ? `  ...p${i},\n  { languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },`
     : `  ...p${i},`,
@@ -90,10 +70,14 @@ writeFileSync(
 );
 
 console.log(`consumer-check (${variant}) in ${directory}`);
-for (const [name, spec] of Object.entries(dependencies)) {
-  console.log(`  ${name}@${spec}`);
+for (const [name, range] of Object.entries(dependencies)) {
+  console.log(`  ${name}@${range}`);
 }
 
+if (variant === "floor") {
+  // The lowest published version in each range; a range's own lower bound may never have been released.
+  writeFileSync(path.join(directory, "pnpm-workspace.yaml"), "resolutionMode: lowest-direct\n");
+}
 const install = spawnSync("pnpm", ["install", "--no-frozen-lockfile", "--reporter=append-only"], {
   cwd: directory,
   encoding: "utf8",
@@ -104,7 +88,7 @@ if (install.status !== 0) {
 
 // 3. Lint the fixture. ESLint exits 1 for lint errors, which the fixture is full of;
 // exit 2 means a config or plugin failed to load.
-const lint = spawnSync(process.execPath, [path.join(directory, "node_modules", "eslint", "bin", "eslint.js"), "--format", "json", "."], {
+const lint = spawnSync("pnpm", ["exec", "eslint", "--format", "json", "."], {
   cwd: directory,
   encoding: "utf8",
   maxBuffer: 64 * 1024 * 1024,
@@ -115,7 +99,7 @@ if (lint.status !== 0 && lint.status !== 1) {
 
 const results = JSON.parse(lint.stdout);
 const linted = new Set(results.map((result) => path.relative(directory, result.filePath)));
-const expected = ["src", "scripts"].flatMap((sub) =>
+const expected = fixtureDirectories.flatMap((sub) =>
   readdirSync(path.join(directory, sub)).map((file) => path.join(sub, file)),
 );
 const skipped = expected.filter((file) => !linted.has(file));
@@ -125,11 +109,11 @@ if (skipped.length > 0) {
 
 const fatal = results.flatMap((result) =>
   result.messages
-    .filter((message) => message.fatal || !message.ruleId)
+    .filter((message) => !message.ruleId)
     .map((message) => `${path.relative(directory, result.filePath)}: ${message.message}`),
 );
 if (fatal.length > 0) {
   fail(`parse or load failures:\n${fatal.join("\n")}`);
 }
 
-console.log(`consumer-check (${variant}): ${results.length} files linted through ${order.length} subpaths, no load failures`);
+console.log(`consumer-check (${variant}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);
