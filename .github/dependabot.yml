@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Plugins are pinned exactly, so a bump that changes the resolved rules fails the snapshot test.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      eslint-plugins:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

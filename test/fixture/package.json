@@ -1,0 +1,7 @@
+{
+  "name": "fixture",
+  "private": true,
+  "type": "module",
+  "dependencies": { "react": "*" },
+  "devDependencies": { "@playwright/test": "*", "vitest": "*" }
+}

@@ -1,0 +1,8 @@
+---
+interface Props {
+  html: string;
+}
+const { html } = Astro.props;
+---
+<div set:html={html} />
+<img src="x.png" />
