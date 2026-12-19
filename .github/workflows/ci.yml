@@ -40,8 +40,6 @@ jobs:
       - run: pnpm lint:package
 
   consumer:
-    # Installs the packed tarball into a scratch project and lints the fixture through
-    # the public subpaths, with every peer at the bottom or top of its range.
     name: consumer (${{ matrix.peers }} peers, Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 15

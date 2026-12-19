@@ -1,14 +1,12 @@
-// Installs a packed tarball into a scratch project, as a consumer would, and lints
-// the test fixture through the public subpaths. This catches what the unit tests
-// cannot: files left out of the tarball, dependencies declared in the wrong place,
-// and peer ranges whose floors no longer work.
+// Catches what the unit tests cannot: files missing from the tarball, misplaced
+// dependencies, and peer floors that no longer work.
 //
 // Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest>
 //   floor:  every peer at the lowest version its range allows
 //   latest: every peer at the highest version its range allows
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -27,7 +25,7 @@ function fail(message) {
   process.exit(1);
 }
 
-// 1. The tarball holds only the files package.json publishes. publint checks the export targets.
+// publint checks the export targets; this checks nothing extra was packed.
 const packed = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
   .split("\n")
   .filter(Boolean)
@@ -40,7 +38,6 @@ if (unexpected.length > 0) {
   fail(`unexpected files in tarball: ${unexpected.join(", ")}`);
 }
 
-// 2. A scratch project with the fixture and every peer installed.
 // realpath, because ESLint reports real paths and macOS puts tmpdir behind a symlink.
 const directory = realpathSync(mkdtempSync(path.join(tmpdir(), "eslint-config-consumer-")));
 const fixture = path.join(root, "test", "fixture");
@@ -86,9 +83,10 @@ if (install.status !== 0) {
   fail(`pnpm install failed\n${install.stdout}\n${install.stderr}`);
 }
 
-// 3. Lint the fixture. ESLint exits 1 for lint errors, which the fixture is full of;
-// exit 2 means a config or plugin failed to load.
-const lint = spawnSync("pnpm", ["exec", "eslint", "--format", "json", "."], {
+// ESLint exits 1 for the fixture's expected lint errors; exit 2 means a config or
+// plugin failed to load. Not `pnpm exec`: it puts pnpm's hoisted packages on
+// NODE_PATH, which hides a dependency a real consumer could not resolve.
+const lint = spawnSync(process.execPath, [path.join(directory, "node_modules", "eslint", "bin", "eslint.js"), "--format", "json", "."], {
   cwd: directory,
   encoding: "utf8",
   maxBuffer: 64 * 1024 * 1024,
@@ -116,4 +114,6 @@ if (fatal.length > 0) {
   fail(`parse or load failures:\n${fatal.join("\n")}`);
 }
 
+// Kept on failure, for debugging.
+rmSync(directory, { recursive: true, force: true });
 console.log(`consumer-check (${variant}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);
