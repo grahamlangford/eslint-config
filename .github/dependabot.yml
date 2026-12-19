@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A week's wait gives a compromised release time to be found and pulled.
+    cooldown:
+      default-days: 7
     groups:
       eslint-plugins:
         patterns: ["*"]
@@ -12,3 +15,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

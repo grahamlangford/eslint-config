@@ -34,9 +34,11 @@
   },
   "scripts": {
     "lint": "eslint .",
+    "lint:package": "publint --strict",
     "test": "node --test --test-reporter=spec test/*.test.js",
     "test:update": "node --test --test-update-snapshots test/*.test.js",
-    "inspect": "npx @eslint/config-inspector"
+    "inspect": "npx @eslint/config-inspector",
+    "prepublishOnly": "pnpm lint && pnpm test && pnpm lint:package"
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
@@ -57,16 +59,16 @@
     "typescript-eslint": "8.76.0"
   },
   "peerDependencies": {
+    "@shopify/eslint-plugin": "^50.0.0",
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10.4.0",
-    "typescript": ">=5.0.0 <6.1.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-playwright": "^2.12.3",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-you-might-not-need-an-effect": "^1.4.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "@shopify/eslint-plugin": "^50.0.0",
-    "eslint-plugin-astro": "^3.2.3",
-    "eslint-plugin-playwright": "^2.12.3",
-    "@vitest/eslint-plugin": "^1.6.28"
+    "typescript": ">=5.0.0 <6.1.0"
   },
   "peerDependenciesMeta": {
     "typescript": {
@@ -107,6 +109,7 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-you-might-not-need-an-effect": "1.4.0",
+    "publint": "0.3.25",
     "typescript": "6.0.3"
   },
   "packageManager": "pnpm@12.28.0"
