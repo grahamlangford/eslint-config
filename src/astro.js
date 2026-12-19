@@ -1,6 +1,8 @@
 import astro from "eslint-plugin-astro";
 import tseslint from "typescript-eslint";
 
+import { typescriptRules } from "./typescript.js";
+
 /** Astro components, their accessibility checks and the set:html ban. Use after typescript. */
 const astroPreset = [
   ...astro.configs["flat/recommended"],
@@ -20,6 +22,7 @@ const astroPreset = [
     files: ["**/*.astro"],
     languageOptions: { parserOptions: { projectService: false, project: true } },
     rules: {
+      ...typescriptRules,
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^Props$" }],
     },
   },

@@ -9,6 +9,15 @@ exports[`resolved rules > for a astro file 1`] = `
   "@eslint-community/eslint-comments/no-duplicate-disable": [
     2
   ],
+  "@eslint-community/eslint-comments/no-restricted-disable": [
+    2,
+    "@typescript-eslint/no-explicit-any",
+    "@typescript-eslint/no-floating-promises",
+    "@typescript-eslint/no-misused-promises",
+    "@typescript-eslint/no-unsafe-*",
+    "@typescript-eslint/switch-exhaustiveness-check",
+    "@eslint-community/eslint-comments/no-restricted-disable"
+  ],
   "@eslint-community/eslint-comments/no-unlimited-disable": [
     2
   ],
@@ -60,7 +69,11 @@ exports[`resolved rules > for a astro file 1`] = `
     2
   ],
   "@typescript-eslint/no-explicit-any": [
-    2
+    2,
+    {
+      "fixToUnknown": true,
+      "ignoreRestArgs": true
+    }
   ],
   "@typescript-eslint/no-extra-non-null-assertion": [
     2
@@ -69,7 +82,20 @@ exports[`resolved rules > for a astro file 1`] = `
     2
   ],
   "@typescript-eslint/no-floating-promises": [
-    2
+    2,
+    {
+      "allowForKnownSafeCalls": [
+        {
+          "from": "package",
+          "package": "node:test",
+          "name": [
+            "test",
+            "describe",
+            "it"
+          ]
+        }
+      ]
+    }
   ],
   "@typescript-eslint/no-for-in-array": [
     2
@@ -190,6 +216,13 @@ exports[`resolved rules > for a astro file 1`] = `
       "varsIgnorePattern": "^Props$"
     }
   ],
+  "@typescript-eslint/no-use-before-define": [
+    2,
+    {
+      "functions": false,
+      "ignoreTypeReferences": false
+    }
+  ],
   "@typescript-eslint/no-useless-constructor": [
     2
   ],
@@ -243,13 +276,21 @@ exports[`resolved rules > for a astro file 1`] = `
       "allowBoolean": false,
       "allowNever": false,
       "allowNullish": false,
-      "allowNumber": false,
+      "allowNumber": true,
       "allowRegExp": false
     }
   ],
   "@typescript-eslint/return-await": [
     2,
     "error-handling-correctness-only"
+  ],
+  "@typescript-eslint/switch-exhaustiveness-check": [
+    2,
+    {
+      "considerDefaultExhaustiveForUnions": true,
+      "allowDefaultCaseForExhaustiveSwitch": true,
+      "requireDefaultForNonUnion": true
+    }
   ],
   "@typescript-eslint/triple-slash-reference": [
     2
@@ -4252,9 +4293,6 @@ exports[`resolved rules > for a playwright file 1`] = `
     }
   ],
   "vitest/no-disabled-tests": [
-    2
-  ],
-  "vitest/no-done-callback": [
     2
   ],
   "vitest/no-focused-tests": [
@@ -10240,9 +10278,6 @@ exports[`resolved rules > for a vitest file 1`] = `
     }
   ],
   "vitest/no-disabled-tests": [
-    2
-  ],
-  "vitest/no-done-callback": [
     2
   ],
   "vitest/no-focused-tests": [

@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Plugins are pinned exactly, so each bump's failing snapshot test shows its rule changes.
+  # Plugins are pinned exactly, so a bump that changes the resolved rules fails the snapshot test.
   - package-ecosystem: npm
     directory: /
     schedule:

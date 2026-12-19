@@ -1,6 +1,6 @@
 import playwright from "eslint-plugin-playwright";
 
-/** Default globs for Playwright specs. Wrapping with `extends` only narrows them; map `files` to replace them. */
+/** Default globs for Playwright specs. Re-scope as for `testFiles`. */
 export const playwrightFiles = ["**/*.spec.{ts,js}", "e2e/**"];
 
 /** Playwright's recommended set, stricter matchers and a ban on unconditional skips. */

@@ -3,6 +3,57 @@ import tseslint from "typescript-eslint";
 
 import { jsFiles, tsFiles } from "./globs.js";
 
+/** Tuned typescript-eslint options, shared with the astro preset for component frontmatter. */
+export const typescriptRules = {
+  "@typescript-eslint/restrict-template-expressions": [
+    "error",
+    {
+      allowAny: false,
+      allowBoolean: false,
+      allowNever: false,
+      allowNullish: false,
+      allowNumber: true,
+      allowRegExp: false,
+    },
+  ],
+  "@typescript-eslint/switch-exhaustiveness-check": [
+    "error",
+    {
+      considerDefaultExhaustiveForUnions: true,
+      allowDefaultCaseForExhaustiveSwitch: true,
+      requireDefaultForNonUnion: true,
+    },
+  ],
+  "@typescript-eslint/no-explicit-any": [
+    "error",
+    { fixToUnknown: true, ignoreRestArgs: true },
+  ],
+  // node:test tracks top-level test()/describe() calls, so their promises need no await.
+  "@typescript-eslint/no-floating-promises": [
+    "error",
+    {
+      allowForKnownSafeCalls: [
+        { from: "package", package: "node:test", name: ["test", "describe", "it"] },
+      ],
+    },
+  ],
+  // Taste, but it needs the typescript-eslint plugin, so it lives here.
+  "@typescript-eslint/no-use-before-define": [
+    "error",
+    { functions: false, ignoreTypeReferences: false },
+  ],
+  // Fix the code instead of disabling these.
+  "@eslint-community/eslint-comments/no-restricted-disable": [
+    "error",
+    "@typescript-eslint/no-explicit-any",
+    "@typescript-eslint/no-floating-promises",
+    "@typescript-eslint/no-misused-promises",
+    "@typescript-eslint/no-unsafe-*",
+    "@typescript-eslint/switch-exhaustiveness-check",
+    "@eslint-community/eslint-comments/no-restricted-disable",
+  ],
+};
+
 /**
  * typescript-eslint's strictTypeChecked with tuned options. The project adds
  * `tsconfigRootDir` itself, in a parserOptions block after this preset.
@@ -20,55 +71,7 @@ const typescriptPreset = [
   {
     name: "@grahamlangford/typescript/rules",
     files: tsFiles,
-    rules: {
-      "@typescript-eslint/restrict-template-expressions": [
-        "error",
-        {
-          allowAny: false,
-          allowBoolean: false,
-          allowNever: false,
-          allowNullish: false,
-          allowNumber: true,
-          allowRegExp: false,
-        },
-      ],
-      "@typescript-eslint/switch-exhaustiveness-check": [
-        "error",
-        {
-          considerDefaultExhaustiveForUnions: true,
-          allowDefaultCaseForExhaustiveSwitch: true,
-          requireDefaultForNonUnion: true,
-        },
-      ],
-      "@typescript-eslint/no-explicit-any": [
-        "error",
-        { fixToUnknown: true, ignoreRestArgs: true },
-      ],
-      // node:test tracks top-level test()/describe() calls, so their promises need no await.
-      "@typescript-eslint/no-floating-promises": [
-        "error",
-        {
-          allowForKnownSafeCalls: [
-            { from: "package", package: "node:test", name: ["test", "describe", "it"] },
-          ],
-        },
-      ],
-      // Taste, but it needs the typescript-eslint plugin, so it lives here.
-      "@typescript-eslint/no-use-before-define": [
-        "error",
-        { functions: false, ignoreTypeReferences: false },
-      ],
-      // Fix the code instead of disabling these.
-      "@eslint-community/eslint-comments/no-restricted-disable": [
-        "error",
-        "@typescript-eslint/no-explicit-any",
-        "@typescript-eslint/no-floating-promises",
-        "@typescript-eslint/no-misused-promises",
-        "@typescript-eslint/no-unsafe-*",
-        "@typescript-eslint/switch-exhaustiveness-check",
-        "@eslint-community/eslint-comments/no-restricted-disable",
-      ],
-    },
+    rules: typescriptRules,
   },
   {
     // Each `declare module` block needs its own imports.

@@ -37,7 +37,7 @@ import node from "@grahamlangford/eslint-config/node";
 import opinionated from "@grahamlangford/eslint-config/opinionated";
 import playwright from "@grahamlangford/eslint-config/playwright";
 import react from "@grahamlangford/eslint-config/react";
-import scripts from "@grahamlangford/eslint-config/scripts";
+import scripts, { scriptFiles } from "@grahamlangford/eslint-config/scripts";
 import security from "@grahamlangford/eslint-config/security";
 import tests from "@grahamlangford/eslint-config/tests";
 import typescript from "@grahamlangford/eslint-config/typescript";
@@ -51,7 +51,7 @@ export default defineConfig(
   astro,
   security,
   opinionated,
-  { files: ["scripts/**"], extends: [node] },
+  { files: scriptFiles, extends: [node] },
   tests,
   playwright,
   scripts,
@@ -96,7 +96,7 @@ pnpm lint          # lint this repo with its own presets
 pnpm inspect       # browse the resolved config in @eslint/config-inspector
 ```
 
-A changed snapshot in `test/presets.test.js.snapshot` shows exactly which rules a change turns on, off or retunes.
+A changed snapshot in `test/presets.test.js.snapshot` shows which rules a change turns on, off or retunes for each fixture file kind.
 
 ## License
 

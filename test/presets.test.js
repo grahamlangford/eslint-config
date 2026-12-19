@@ -86,6 +86,7 @@ describe("presets on ESLint 10", () => {
       "react/forbid-elements",
       "react/no-array-index-key",
       "jsx-a11y/alt-text",
+      "react-hooks/set-state-in-effect",
       "no-restricted-syntax",
       "react-you-might-not-need-an-effect/no-derived-state",
       "@shopify/react-hooks-strict-return",
