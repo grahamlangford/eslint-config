@@ -17,10 +17,12 @@ const astroPreset = [
   },
   {
     // Astro reads a component's props from a type named Props, used or not.
-    // astro-eslint-parser takes `project`, not `projectService`.
+    // astro-eslint-parser takes `project`, not `projectService`. It looks up the
+    // TypeScript parser by name from the consumer's project, where pnpm does not
+    // expose it, so the parser is passed in.
     name: "@grahamlangford/astro/components",
     files: ["**/*.astro"],
-    languageOptions: { parserOptions: { projectService: false, project: true } },
+    languageOptions: { parserOptions: { parser: tseslint.parser, projectService: false, project: true } },
     rules: {
       ...typescriptRules,
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^Props$" }],
