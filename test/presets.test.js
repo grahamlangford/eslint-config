@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -98,6 +100,25 @@ describe("presets on ESLint 10", () => {
       "astro/no-set-html-directive",
       "astro/jsx-a11y/alt-text",
     ]);
+  });
+
+  it("astro lints <script> blocks as TypeScript where the consumer cannot resolve the TS parser", () => {
+    // Run from tmpdir, where cwd can't resolve the TS parser (see src/astro.js).
+    const probe = `
+      import { ESLint } from ${JSON.stringify(import.meta.resolve("eslint"))};
+      import astroPlugin from ${JSON.stringify(import.meta.resolve("eslint-plugin-astro"))};
+      import base from ${JSON.stringify(import.meta.resolve("../src/base.js"))};
+      import typescript from ${JSON.stringify(import.meta.resolve("../src/typescript.js"))};
+      import astro from ${JSON.stringify(import.meta.resolve("../src/astro.js"))};
+      const eslint = new ESLint({ cwd: ${JSON.stringify(cwd)}, overrideConfigFile: true, overrideConfig: [...base, ...typescript, ...astro] });
+      const { processor } = await eslint.calculateConfigForFile("src/AstroBad.astro");
+      console.log(processor === astroPlugin.processors["client-side-ts"]);
+    `;
+    const output = execFileSync(process.execPath, ["--input-type=module", "--eval", probe], {
+      cwd: tmpdir(),
+      encoding: "utf8",
+    });
+    assert.equal(output.trim(), "true");
   });
 
   it("playwright bans unconditional skips, title queries and hooks", async () => {

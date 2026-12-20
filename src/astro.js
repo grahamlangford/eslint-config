@@ -20,7 +20,10 @@ const astroPreset = [
     // astro-eslint-parser takes `project`, not `projectService`.
     name: "@grahamlangford/astro/components",
     files: ["**/*.astro"],
-    languageOptions: { parserOptions: { projectService: false, project: true } },
+    // The Astro plugin and parser both resolve the TS parser by name from cwd, which pnpm
+    // doesn't expose, so the processor and parser are set here.
+    processor: "astro/client-side-ts",
+    languageOptions: { parserOptions: { parser: tseslint.parser, projectService: false, project: true } },
     rules: {
       ...typescriptRules,
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^Props$" }],

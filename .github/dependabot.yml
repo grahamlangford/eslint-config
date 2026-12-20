@@ -5,10 +5,19 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A week's wait gives a compromised release time to be found and pulled.
+    cooldown:
+      default-days: 7
     groups:
       eslint-plugins:
         patterns: ["*"]
   - package-ecosystem: github-actions
-    directory: /
+    # The setup composite action pins actions too.
+    directories: ["/", "/.github/actions/*"]
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

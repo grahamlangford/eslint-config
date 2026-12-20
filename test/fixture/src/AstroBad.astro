@@ -6,3 +6,7 @@ const { html } = Astro.props;
 ---
 <div set:html={html} />
 <img src="x.png" />
+<script>
+  const count: number = document.querySelectorAll("img").length;
+  document.title = String(count);
+</script>

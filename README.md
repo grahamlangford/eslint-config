@@ -93,10 +93,17 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 pnpm test          # lint fixtures with every preset and compare resolved rules to snapshots
 pnpm test:update   # rewrite the snapshots after an intended rule change
 pnpm lint          # lint this repo with its own presets
+pnpm lint:package  # check package.json and the packed files with publint
 pnpm inspect       # browse the resolved config in @eslint/config-inspector
 ```
 
 A changed snapshot in `test/presets.test.js.snapshot` shows which rules a change turns on, off or retunes for each fixture file kind.
+
+`scripts/consumerCheck.mjs` installs a packed tarball into a scratch project and lints the fixture through the public subpaths. CI runs it with every peer at the bottom of its range on the lowest Node every preset supports, and at the top of its range on Node 24, and again weekly so a new plugin release that breaks a preset shows up without a commit:
+
+```sh
+dir=$(mktemp -d) && pnpm pack --pack-destination "$dir" && node scripts/consumerCheck.mjs "$dir"/*.tgz floor
+```
 
 ## License
 
