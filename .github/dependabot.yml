@@ -8,6 +8,11 @@ updates:
     # A week's wait gives a compromised release time to be found and pulled.
     cooldown:
       default-days: 7
+    ignore:
+      # typescript-eslint supports TS <6.1 only. Lift this, and widen our peer range, once
+      # its own range admits TS 7 (typescript-eslint/typescript-eslint#10940).
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     groups:
       eslint-plugins:
         patterns: ["*"]
