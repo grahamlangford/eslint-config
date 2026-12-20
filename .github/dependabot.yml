@@ -12,8 +12,12 @@ updates:
       eslint-plugins:
         patterns: ["*"]
   - package-ecosystem: github-actions
-    directory: /
+    # The setup composite action pins actions too.
+    directories: ["/", "/.github/actions/*"]
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
