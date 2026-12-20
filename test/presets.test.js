@@ -103,8 +103,7 @@ describe("presets on ESLint 10", () => {
   });
 
   it("astro lints <script> blocks as TypeScript where the consumer cannot resolve the TS parser", () => {
-    // eslint-plugin-astro picks its processor when imported, by resolving the TS parser
-    // from process.cwd(). Under pnpm a consumer's cwd cannot, so import it from tmpdir.
+    // Run from tmpdir, where cwd can't resolve the TS parser (see src/astro.js).
     const probe = `
       import { ESLint } from ${JSON.stringify(import.meta.resolve("eslint"))};
       import astroPlugin from ${JSON.stringify(import.meta.resolve("eslint-plugin-astro"))};

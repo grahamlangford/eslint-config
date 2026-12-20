@@ -83,14 +83,13 @@ if (install.status !== 0) {
   fail(`pnpm install failed\n${install.stdout}\n${install.stderr}`);
 }
 
-// ESLint exits 1 for the fixture's expected lint errors; exit 2 means a config or
-// plugin failed to load. Not `pnpm exec`: it puts pnpm's hoisted packages on
-// NODE_PATH, which hides a dependency a real consumer could not resolve.
+// Not via the bin shim: its NODE_PATH reaches pnpm's hoisted store, which editors and the Node API don't get.
 const lint = spawnSync(process.execPath, [path.join(directory, "node_modules", "eslint", "bin", "eslint.js"), "--format", "json", "."], {
   cwd: directory,
   encoding: "utf8",
   maxBuffer: 64 * 1024 * 1024,
 });
+// Exit 1 is the fixture's expected lint errors; 2 is a config or plugin load failure.
 if (lint.status !== 0 && lint.status !== 1) {
   fail(`eslint exited ${lint.status}\n${lint.stderr}`);
 }
@@ -107,13 +106,13 @@ if (skipped.length > 0) {
 
 const fatal = results.flatMap((result) =>
   result.messages
-    .filter((message) => !message.ruleId)
+    .filter((message) => message.fatal)
     .map((message) => `${path.relative(directory, result.filePath)}: ${message.message}`),
 );
 if (fatal.length > 0) {
   fail(`parse or load failures:\n${fatal.join("\n")}`);
 }
 
-// Kept on failure, for debugging.
+// The scratch project is removed only on success; a failed run leaves it for debugging.
 rmSync(directory, { recursive: true, force: true });
 console.log(`consumer-check (${variant}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);

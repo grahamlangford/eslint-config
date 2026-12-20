@@ -17,12 +17,12 @@ const astroPreset = [
   },
   {
     // Astro reads a component's props from a type named Props, used or not.
-    // astro-eslint-parser takes `project`, not `projectService`. It looks up the
-    // TypeScript parser by name from the consumer's project, where pnpm does not
-    // expose it, and on finding none picks the JS processor for <script> blocks.
+    // astro-eslint-parser takes `project`, not `projectService`.
     name: "@grahamlangford/astro/components",
     files: ["**/*.astro"],
+    // eslint-plugin-astro picks the JS <script> processor when cwd can't resolve the TS parser, as under pnpm.
     processor: "astro/client-side-ts",
+    // astro-eslint-parser resolves the TS parser by name from cwd, which pnpm doesn't expose.
     languageOptions: { parserOptions: { parser: tseslint.parser, projectService: false, project: true } },
     rules: {
       ...typescriptRules,
