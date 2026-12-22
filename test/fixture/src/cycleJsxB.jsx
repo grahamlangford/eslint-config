@@ -1,3 +1,3 @@
-import { First } from "./CycleA.jsx";
+import { First } from "./cycleJsxA";
 
 export const Second = () => <First />;

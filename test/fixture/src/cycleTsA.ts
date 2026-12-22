@@ -1,3 +1,3 @@
-import { second } from "./cycleB.js";
+import { second } from "./cycleTsB.js";
 
 export const first = (): unknown => second;

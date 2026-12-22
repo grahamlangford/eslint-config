@@ -490,14 +490,6 @@ exports[`resolved rules > for a astro file 1`] = `
   "import-x/no-anonymous-default-export": [
     2
   ],
-  "import-x/no-cycle": [
-    2,
-    {
-      "ignoreExternal": true,
-      "allowUnsafeDynamicCyclicDependency": false,
-      "includeTypes": false
-    }
-  ],
   "import-x/no-extraneous-dependencies": [
     2
   ],

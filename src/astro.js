@@ -26,6 +26,8 @@ const astroPreset = [
     languageOptions: { parserOptions: { parser: tseslint.parser, projectService: false, project: true } },
     rules: {
       ...typescriptRules,
+      // import-x parses imports with the Astro parser, which prints an error for each TS or JSX file.
+      "import-x/no-cycle": "off",
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^Props$" }],
     },
   },

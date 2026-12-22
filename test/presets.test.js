@@ -83,29 +83,43 @@ describe("presets on ESLint 10", () => {
     ]);
   });
 
-  it("typescript catches import cycles between TS files", async () => {
-    assertFires(await ruleIds("src/cycleA.ts"), ["import-x/no-cycle"]);
+  it("typescript catches import cycles and keeps base's extensions", async () => {
+    for (const file of ["src/cycleTsA.ts", "src/cycleTsxA.tsx", "src/cycleJsxA.jsx"]) {
+      assertFires(await ruleIds(file), ["import-x/no-cycle"]);
+    }
   });
 
-  it("base catches import cycles between .jsx files without the typescript preset", async () => {
+  it("base catches import cycles without the typescript preset", async () => {
     const jsOnly = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: [...base, ...react] });
-    const [{ messages }] = await jsOnly.lintFiles(["src/CycleA.jsx"]);
-    assertFires(new Set(messages.map((m) => m.ruleId)), ["import-x/no-cycle"]);
+    for (const file of ["src/cycleJsxA.jsx", "src/cycleMjsA.mjs"]) {
+      const [{ messages }] = await jsOnly.lintFiles([file]);
+      assertFires(new Set(messages.map((m) => m.ruleId)), ["import-x/no-cycle"]);
+    }
+  });
+
+  it("astro prints no parse errors for components that import TS or JSX", async (t) => {
+    const warn = t.mock.method(console, "warn", () => {});
+    await ruleIds("src/AstroImports.astro");
+    assert.equal(warn.mock.callCount(), 0);
   });
 
   it("react knows browser globals", async () => {
-    const [{ messages }] = await eslint.lintText("export const title = document.title;\n", {
-      filePath: "src/Browser.jsx",
-    });
+    const [{ messages }] = await eslint.lintText(
+      "export const title = document.title + window.location.href;\n",
+      { filePath: "src/Browser.jsx" },
+    );
     assert.deepEqual(messages, []);
   });
 
-  it("scripts leaves non-JS config files unlinted", async () => {
+  it("scripts relaxes JS and TS config files and leaves others unlinted", async () => {
+    for (const extension of ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"]) {
+      const { rules } = await eslint.calculateConfigForFile(`tool.config.${extension}`);
+      assert.equal(rules["no-console"][0], 0, extension);
+    }
     // Compare booleans: diffing a whole resolved config hangs a failing run.
     const isLinted = async (file) => (await eslint.calculateConfigForFile(file)) !== undefined;
     assert.equal(await isLinted("app.config.json"), false);
     assert.equal(await isLinted("tailwind.config.css"), false);
-    assert.equal(await isLinted("vite.config.ts"), true);
   });
 
   it("react runs every React plugin", async () => {
