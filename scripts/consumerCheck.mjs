@@ -34,7 +34,9 @@ const packed = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
   .map((entry) => entry.replace(/^package\//, ""));
 const alwaysPacked = new Set(["package.json", "README.md", "LICENSE"]);
 const unexpected = packed.filter(
-  (file) => !alwaysPacked.has(file) && !packageJson.files.some((entry) => file.startsWith(`${entry}/`)),
+  (file) =>
+    !alwaysPacked.has(file) &&
+    !packageJson.files.some((entry) => file === entry || file.startsWith(`${entry}/`)),
 );
 if (unexpected.length > 0) {
   fail(`unexpected files in tarball: ${unexpected.join(", ")}`);

@@ -1160,7 +1160,8 @@ exports[`resolved rules > for a astro file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -2535,7 +2536,8 @@ exports[`resolved rules > for a js file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -4122,7 +4124,8 @@ exports[`resolved rules > for a playwright file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -5482,7 +5485,8 @@ exports[`resolved rules > for a script file 1`] = `
         "camelCase": true,
         "pascalCase": true,
         "kebabCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -6988,7 +6992,8 @@ exports[`resolved rules > for a ts file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -8494,7 +8499,8 @@ exports[`resolved rules > for a tsx file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [
@@ -10779,7 +10785,8 @@ exports[`resolved rules > for a vitest file 1`] = `
       "cases": {
         "camelCase": true,
         "pascalCase": true
-      }
+      },
+      "checkDirectories": false
     }
   ],
   "unicorn/name-replacements": [

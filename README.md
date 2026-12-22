@@ -111,6 +111,10 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 - `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig. If yours are type-checked, add `/typescript-js`. Every JS file ESLint lints, `eslint.config.js` included, must then be in the tsconfig with `allowJs` on, or it fails to parse. `include` wildcards skip dotfiles, so list files such as `.prettierrc.mjs` by name.
 - Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
 
+## Versioning
+
+Before 1.0, a minor release can report new errors, drop support for a dependency version or change the preset order. A patch release doesn't. The plugins are pinned to exact versions, so new rules arrive only with a release of this package. [CHANGELOG.md](./CHANGELOG.md) lists what changed.
+
 ## Development
 
 ```sh

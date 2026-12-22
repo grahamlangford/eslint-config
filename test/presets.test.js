@@ -210,7 +210,9 @@ describe("presets on ESLint 10", () => {
     assert.deepEqual(await filenameRules("src/two-words.js"), ["unicorn/filename-case"]);
     assert.deepEqual(await filenameRules("src/tmp.js"), ["unicorn/name-replacements"]);
     for (const file of [
+      "packages/two-words/index.js",
       "scripts/build-site.js",
+      "scripts/two_words/build.js",
       "astro-paper.config.js",
       "vite.lib.config.js",
       ".html-validate.mjs",

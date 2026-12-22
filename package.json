@@ -13,7 +13,8 @@
   "repository": "github:grahamlangford/eslint-config",
   "type": "module",
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": "./src/base.js",

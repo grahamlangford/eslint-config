@@ -52,7 +52,10 @@ const opinionated = [
 
       "import-x/no-anonymous-default-export": "error",
 
-      "unicorn/filename-case": ["error", { cases: { camelCase: true, pascalCase: true } }],
+      "unicorn/filename-case": [
+        "error",
+        { cases: { camelCase: true, pascalCase: true }, checkDirectories: false },
+      ],
       "unicorn/name-replacements": ["error", nameReplacements],
 
       // Function and parameter names should explain themselves; JSDoc is optional.
@@ -72,7 +75,7 @@ const opinionated = [
     rules: {
       "unicorn/filename-case": [
         "error",
-        { cases: { camelCase: true, pascalCase: true, kebabCase: true } },
+        { cases: { camelCase: true, pascalCase: true, kebabCase: true }, checkDirectories: false },
       ],
     },
   },
