@@ -28,7 +28,7 @@ Unicorn's style rules, such as `no-array-reduce`, aren't in any preset, apart fr
 pnpm add -D eslint @grahamlangford/eslint-config
 ```
 
-The presets ship type declarations. To write the config as `eslint.config.ts`, also install `jiti`, which ESLint needs to load it.
+The presets ship type declarations. To write the config as `eslint.config.ts`, also install `jiti`, which ESLint needs to load it, and with `/typescript`, include the file in your tsconfig.
 
 ```js
 // eslint.config.js
@@ -104,9 +104,10 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 
 - `/react` sets `no-restricted-syntax` to ban `dangerouslySetInnerHTML`. A project that sets its own `no-restricted-syntax` replaces that ban, so restate it there.
 - `eslint-plugin-react` 7.37.5 calls context methods that ESLint 10 removed, so `/react` wraps its configs with `@eslint/compat`'s `fixupConfigRules`.
-- TypeScript 6.1 and later, including 7, aren't supported, because typescript-eslint doesn't support them. This also applies to JavaScript projects that use `/tests`, `/playwright` or `/scripts`, which load typescript-eslint.
-- `/react` and `/node` set globals for ordinary source files. `/astro`, `/tests-vitest` and `/playwright` set them only for their own files. In plain JavaScript without any of these, `no-undef` reports names such as `document` and `fetch`, so set `languageOptions.globals` from the `globals` package.
+- TypeScript 6.1 and later, including 7, aren't supported, because typescript-eslint doesn't support them. This also applies to JavaScript projects that use `/react`, `/tests`, `/tests-vitest`, `/playwright` or `/scripts`, which load typescript-eslint.
+- `/react` and `/node` set globals for ordinary source files. `/astro` and `/playwright` set them only for their own files, and `/tests-vitest` sets only Vitest's. In other plain JavaScript, `no-undef` reports names such as `document` and `fetch`, so set `languageOptions.globals` from the `globals` package.
 - `/tests-vitest` needs TypeScript 6, because `@vitest/eslint-plugin` requires it.
+- `/scripts` also matches TypeScript config files such as `vite.config.ts`, which need `/typescript` to parse.
 - `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig.
 - Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
 

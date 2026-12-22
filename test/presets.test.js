@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { ESLint } from "eslint";
+import globals from "globals";
 
 import base from "../src/base.js";
 import astro from "../src/astro.js";
@@ -87,6 +88,11 @@ describe("presets on ESLint 10", () => {
     for (const file of ["src/cycleTsA.ts", "src/cycleTsxA.tsx", "src/cycleJsxA.jsx"]) {
       assertFires(await ruleIds(file), ["import-x/no-cycle"]);
     }
+    const { settings } = await eslint.calculateConfigForFile("src/cycleTsA.ts");
+    assert.deepEqual(
+      settings["import-x/extensions"].toSorted(),
+      [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".ts", ".tsx"],
+    );
   });
 
   it("base catches import cycles without the typescript preset", async () => {
@@ -95,6 +101,8 @@ describe("presets on ESLint 10", () => {
       const [{ messages }] = await jsOnly.lintFiles([file]);
       assertFires(new Set(messages.map((m) => m.ruleId)), ["import-x/no-cycle"]);
     }
+    const { settings } = await jsOnly.calculateConfigForFile("src/cycleMjsA.mjs");
+    assert.deepEqual(settings["import-x/extensions"].toSorted(), [".cjs", ".js", ".jsx", ".mjs"]);
   });
 
   it("astro prints no parse errors for components that import TS or JSX", async (t) => {
@@ -109,6 +117,9 @@ describe("presets on ESLint 10", () => {
       { filePath: "src/Browser.jsx" },
     );
     assert.deepEqual(messages, []);
+    const { languageOptions } = await eslint.calculateConfigForFile("src/Browser.jsx");
+    const missing = Object.keys(globals.browser).filter((name) => !(name in languageOptions.globals));
+    assert.deepEqual(missing, []);
   });
 
   it("scripts relaxes JS and TS config files and leaves others unlinted", async () => {

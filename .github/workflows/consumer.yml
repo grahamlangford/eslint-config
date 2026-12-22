@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # main's ruleset requires the job names these labels produce.
+          # main's ruleset requires the floor and latest job names, so keep those labels.
           - variant: floor
             label: floor peers
             node-version: 22.22.3 # the lowest Node every preset supports
