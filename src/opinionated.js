@@ -7,12 +7,10 @@ import { configFiles, jsFiles, tsFiles } from "./globs.js";
 
 const nameReplacements = {
   replacements: {
-    acc: false, arg: false, args: false, attrs: false, db: false, dev: false, dist: false, doc: false,
-    docs: false, el: false, env: false, envs: false, err: false,
-    ext: false, exts: false, fn: false, i: false, j: false, mod: false,
-    num: false, obj: false, param: false, params: false, prev: false,
-    prod: false, prop: false, props: false, ref: false, refs: false,
-    src: false, str: false, util: false, utils: false, var: false, vars: false,
+    args: false, attrs: false, db: false, dev: false, dist: false, docs: false, el: false,
+    env: false, envs: false, fn: false, i: false, j: false, param: false, params: false,
+    prod: false, prop: false, props: false, ref: false, refs: false, src: false,
+    util: false, utils: false,
   },
   allowList: { e2e: true },
 };

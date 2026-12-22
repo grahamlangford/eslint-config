@@ -173,12 +173,19 @@ describe("presets on ESLint 10", () => {
     assert.deepEqual(messages, []);
   });
 
-  it("opinionated bans short names for events", async () => {
-    for (const name of ["e", "ev", "evt"]) {
+  it("opinionated bans unclear short names but allows standard terms", async () => {
+    const banned = "e ev evt acc arg doc err ext exts mod num obj prev str vars".split(" ");
+    for (const name of banned) {
       const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
         filePath: "src/handler.js",
       });
       assert.deepEqual(messages.map((m) => m.ruleId), ["unicorn/name-replacements"], name);
+    }
+    for (const name of ["args", "props", "params", "ref", "env", "src", "db", "fn", "i", "j"]) {
+      const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
+        filePath: "src/handler.js",
+      });
+      assert.deepEqual(messages, [], name);
     }
   });
 
