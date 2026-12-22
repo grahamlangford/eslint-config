@@ -10,7 +10,8 @@ Requires ESLint 10.4 or later, and Node `^22.22.2` or `>=24.15.0`. `/astro` need
 |---|---|---|
 | `@grahamlangford/eslint-config` | `base`: core correctness rules, promise, import-x, regexp, a few sonarjs rules, unicorn's bug-catching rules, and checks on `eslint-disable` comments | none |
 | `/typescript` | typescript-eslint `strictTypeChecked` with tuned options, and a ban on disabling the type-safety rules | `typescript` (`<6.1`) |
-| `/react` | eslint-plugin-react, react-hooks, you-might-not-need-an-effect, jsx-a11y strict, browser globals, a `dangerouslySetInnerHTML` ban, React taste rules | `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-jsx-a11y`, `@shopify/eslint-plugin` |
+| `/typescript-js` | The type-aware rules for `.js` files that TypeScript checks through JSDoc. Needs `/typescript` | none |
+| `/react` | eslint-plugin-react, react-hooks, you-might-not-need-an-effect, jsx-a11y strict, browser globals, a `dangerouslySetInnerHTML` ban, React taste rules | `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-jsx-a11y` |
 | `/astro` | eslint-plugin-astro with jsx-a11y strict and a `set:html` ban. Needs `/typescript` | `eslint-plugin-astro`, `eslint-plugin-jsx-a11y` |
 | `/node` | eslint-plugin-n rules and Node globals, for code that runs on Node | none |
 | `/security` | no-unsanitized, eslint-plugin-security without its noisiest rules, and the eval bans | none |
@@ -18,7 +19,7 @@ Requires ESLint 10.4 or later, and Node `^22.22.2` or `>=24.15.0`. `/astro` need
 | `/tests` | Runner-neutral relaxations for test files | none |
 | `/tests-vitest` | Vitest's recommended set, plus bans on skipped and commented-out tests | `@vitest/eslint-plugin` |
 | `/playwright` | For `e2e/**` and `*.e2e.{ts,js}`: Playwright's recommended set, stricter matchers, a ban on unconditional skips, `no-hooks` | `eslint-plugin-playwright` |
-| `/scripts` | Relaxations for `scripts/**` and JS or TS `*.config` files | none |
+| `/scripts` | Relaxations for `scripts/**` and JS or TS config files, meaning `*.config.*` and dotfiles such as `.prettierrc.mjs` | none |
 
 Unicorn's style rules, such as `no-array-reduce`, aren't in any preset, apart from `filename-case` and `name-replacements` in `/opinionated`. Taste rules that need a framework plugin, such as `react/forbid-elements` and `playwright/no-hooks`, live in that framework's preset.
 
@@ -70,7 +71,6 @@ Some plugins that `/react` and `/astro` need don't list ESLint 10 as a supported
     "eslint": "^10.4.0"
   },
   "overrides": {
-    "@shopify/eslint-plugin": { "eslint": "$eslint" },
     "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
     "eslint-plugin-react": { "eslint": "$eslint" }
   }
@@ -84,7 +84,7 @@ Some plugins that `/react` and `/astro` need don't list ESLint 10 as a supported
 A rule's options replace earlier ones instead of merging, and a later config wins.
 
 1. `base` first. The other presets assume its plugins are registered.
-2. `typescript`, then the one-line `tsconfigRootDir` block, then framework presets.
+2. `typescript`, then `typescript-js` if you use it, then the one-line `tsconfigRootDir` block, then framework presets.
 3. `security`, then `opinionated`.
 4. `tests`, `tests-vitest`, `playwright` and `scripts` last. They turn rules off for their files, so anything after them would turn those rules back on.
 
@@ -104,11 +104,11 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 
 - `/react` sets `no-restricted-syntax` to ban `dangerouslySetInnerHTML`. A project that sets its own `no-restricted-syntax` replaces that ban, so restate it there.
 - `eslint-plugin-react` 7.37.5 calls context methods that ESLint 10 removed, so `/react` wraps its configs with `@eslint/compat`'s `fixupConfigRules`.
-- TypeScript 6.1 and later, including 7, aren't supported, because typescript-eslint doesn't support them. This also applies to JavaScript projects that use `/react`, `/tests`, `/tests-vitest`, `/playwright` or `/scripts`, which load typescript-eslint.
+- TypeScript 6.1 and later, including 7, aren't supported, because typescript-eslint doesn't support them. This also applies to JavaScript projects that use `/tests`, `/tests-vitest`, `/playwright` or `/scripts`, which load typescript-eslint.
 - `/react` and `/node` set globals for ordinary source files. `/astro` and `/playwright` set them only for their own files, and `/tests-vitest` sets only Vitest's. In other plain JavaScript, `no-undef` reports names such as `document` and `fetch`, so set `languageOptions.globals` from the `globals` package.
 - `/tests-vitest` needs TypeScript 6, because `@vitest/eslint-plugin` requires it.
 - `/scripts` also matches TypeScript config files such as `vite.config.ts`, which need `/typescript` to parse.
-- `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig.
+- `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig. If yours are type-checked, add `/typescript-js`. Every JS file ESLint lints, `eslint.config.js` included, must then be in the tsconfig with `allowJs` on, or it fails to parse.
 - Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
 
 ## Development

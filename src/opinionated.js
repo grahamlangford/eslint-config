@@ -3,7 +3,7 @@ import jsdoc from "eslint-plugin-jsdoc";
 import promise from "eslint-plugin-promise";
 import unicorn from "eslint-plugin-unicorn";
 
-import { jsFiles, tsFiles } from "./globs.js";
+import { configFiles, jsFiles, tsFiles } from "./globs.js";
 
 /**
  * Matters of taste that need no framework plugin. Put it after the framework
@@ -20,10 +20,18 @@ const opinionated = [
     ...jsdoc.configs["flat/recommended-typescript-flavor-error"],
     name: "@grahamlangford/opinionated/jsdoc-js",
     files: jsFiles,
+    rules: {
+      ...jsdoc.configs["flat/recommended-typescript-flavor-error"].rules,
+      // In type-checked JS a tag often exists only to give the type.
+      "jsdoc/require-param-description": "off",
+      "jsdoc/require-returns-description": "off",
+    },
   },
   {
     name: "@grahamlangford/opinionated/rules",
     plugins: { "import-x": importX, jsdoc, promise, unicorn },
+    // Accepts @extends, which TypeScript reads, as well as @augments.
+    settings: { jsdoc: { tagNamePreference: { extends: "extends" } } },
     rules: {
       complexity: ["error", 15],
       "max-depth": ["error", 4],
@@ -39,22 +47,18 @@ const opinionated = [
       "promise/prefer-await-to-then": "error",
 
       "import-x/no-anonymous-default-export": "error",
-      "import-x/no-unassigned-import": [
-        "error",
-        { allow: ["**/*.css", "**/*.scss", "**/*.sass", "**/*.less"] },
-      ],
 
       "unicorn/filename-case": ["error", { cases: { camelCase: true, pascalCase: true } }],
       "unicorn/name-replacements": [
         "error",
         {
           replacements: {
-            acc: false, arg: false, args: false, db: false, dev: false, doc: false,
-            docs: false, env: false, envs: false, err: false, ev: false, evt: false,
+            acc: false, arg: false, args: false, attrs: false, db: false, dev: false, dist: false, doc: false,
+            docs: false, el: false, env: false, envs: false, err: false, ev: false, evt: false,
             ext: false, exts: false, fn: false, i: false, j: false, mod: false,
             num: false, obj: false, param: false, params: false, prev: false,
             prod: false, prop: false, props: false, ref: false, refs: false,
-            str: false, util: false, utils: false, var: false, vars: false,
+            src: false, str: false, util: false, utils: false, var: false, vars: false,
           },
           allowList: { e2e: true },
         },
@@ -70,6 +74,22 @@ const opinionated = [
       "jsdoc/no-blank-blocks": "error",
       "jsdoc/no-blank-block-descriptions": "error",
     },
+  },
+  {
+    name: "@grahamlangford/opinionated/script-names",
+    files: ["scripts/**"],
+    rules: {
+      "unicorn/filename-case": [
+        "error",
+        { cases: { camelCase: true, pascalCase: true, kebabCase: true } },
+      ],
+    },
+  },
+  {
+    // Tools and the packages being declared choose these names.
+    name: "@grahamlangford/opinionated/fixed-names",
+    files: [...configFiles, "**/*.d.{ts,mts,cts}"],
+    rules: { "unicorn/filename-case": "off" },
   },
 ];
 

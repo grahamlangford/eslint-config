@@ -32,10 +32,11 @@ export const typescriptRules = {
       ],
     },
   ],
+  // variables: false still reports a use before the declaration in the same scope.
   // Taste, but it needs the typescript-eslint plugin, so it lives here.
   "@typescript-eslint/no-use-before-define": [
     "error",
-    { functions: false, ignoreTypeReferences: false },
+    { functions: false, variables: false, ignoreTypeReferences: false },
   ],
   // Fix the code instead of disabling these.
   "@eslint-community/eslint-comments/no-restricted-disable": [

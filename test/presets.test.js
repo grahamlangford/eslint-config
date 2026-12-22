@@ -18,6 +18,7 @@ import security from "../src/security.js";
 import tests from "../src/tests.js";
 import testsVitest from "../src/testsVitest.js";
 import typescript from "../src/typescript.js";
+import typescriptJs from "../src/typescriptJs.js";
 
 const cwd = fileURLToPath(new URL("fixture", import.meta.url));
 
@@ -38,6 +39,18 @@ const allPresets = [
 ];
 
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
+
+// Separate from allPresets, which covers JS files without type-aware rules.
+const typedJs = new ESLint({
+  cwd,
+  overrideConfigFile: true,
+  overrideConfig: [
+    ...base,
+    ...typescript,
+    ...typescriptJs,
+    { languageOptions: { parserOptions: { tsconfigRootDir: cwd } } },
+  ],
+});
 
 const results = new Map();
 async function lint(file) {
@@ -95,6 +108,44 @@ describe("presets on ESLint 10", () => {
     );
   });
 
+  it("typescript-js runs the tuned type-aware rules on JS files", async () => {
+    const [{ messages }] = await typedJs.lintFiles(["src/typedBad.js"]);
+    // The number in a template on line 4 is fine only under the tuned options.
+    assert.deepEqual(messages.map((m) => [m.line, m.ruleId]), [
+      [4, "@typescript-eslint/no-floating-promises"],
+    ]);
+  });
+
+  it("opinionated accepts type-only JSDoc and @extends in JS files", async () => {
+    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))], []);
+  });
+
+  it("opinionated leaves side-effect and type-only imports alone", async () => {
+    const code = 'import "./styles.js";\nimport type {} from "eslint";\n';
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/sum.spec.ts" });
+    assert.deepEqual(messages, []);
+  });
+
+  it("opinionated checks filenames, except where a tool or package sets them", async () => {
+    const filenameCase = async (file) => {
+      const [result] = await eslint.lintText("export {};\n", { filePath: file });
+      return result.messages.some((m) => m.ruleId === "unicorn/filename-case");
+    };
+    assert.equal(await filenameCase("src/two-words.js"), true);
+    for (const file of ["scripts/build-site.js", "astro-paper.config.js", ".html-validate.mjs"]) {
+      assert.equal(await filenameCase(file), false, file);
+    }
+    const { rules } = await eslint.calculateConfigForFile("types/eslint-plugins.d.ts");
+    assert.equal(rules["unicorn/filename-case"][0], 0);
+  });
+
+  it("typescript allows a closure to use a later variable, but not the same scope", async () => {
+    const code = "export const early = () => later;\nexport const now = later;\nconst later = 1;\n";
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/sum.spec.ts" });
+    const lines = messages.filter((m) => m.ruleId === "@typescript-eslint/no-use-before-define").map((m) => m.line);
+    assert.deepEqual(lines, [2]);
+  });
+
   it("base catches import cycles without the typescript preset", async () => {
     const jsOnly = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: [...base, ...react] });
     for (const file of ["src/cycleJsA.js", "src/cycleJsxA.jsx", "src/cycleMjsA.mjs"]) {
@@ -129,10 +180,15 @@ describe("presets on ESLint 10", () => {
       const { rules } = await eslint.calculateConfigForFile(`tool.config.${extension}`);
       assert.equal(rules["no-console"][0], 0, extension);
     }
+    for (const extension of ["js", "mjs", "cjs", "ts", "mts", "cts"]) {
+      const { rules } = await eslint.calculateConfigForFile(`.toolrc.${extension}`);
+      assert.equal(rules["no-console"][0], 0, extension);
+    }
     // Compare booleans: diffing a whole resolved config hangs a failing run.
     const isLinted = async (file) => (await eslint.calculateConfigForFile(file)) !== undefined;
     assert.equal(await isLinted("app.config.json"), false);
     assert.equal(await isLinted("tailwind.config.css"), false);
+    assert.equal(await isLinted(".toolrc.json"), false);
   });
 
   it("react runs every React plugin", async () => {
@@ -143,7 +199,6 @@ describe("presets on ESLint 10", () => {
       "react-hooks/set-state-in-effect",
       "no-restricted-syntax",
       "react-you-might-not-need-an-effect/no-derived-state",
-      "@shopify/react-hooks-strict-return",
     ]);
   });
 
@@ -211,6 +266,7 @@ describe("resolved rules", () => {
   // A changed snapshot shows which rules a change turns on, off or retunes for each fixture kind.
   const files = {
     js: "src/base-bad.js",
+    typedJs: "src/typedBad.js",
     ts: "src/ts-bad.ts",
     tsx: "src/ReactBad.tsx",
     astro: "src/AstroBad.astro",
@@ -220,7 +276,7 @@ describe("resolved rules", () => {
   };
   for (const [kind, file] of Object.entries(files)) {
     it(`for a ${kind} file`, async (t) => {
-      const { rules } = await eslint.calculateConfigForFile(file);
+      const { rules } = await (kind === "typedJs" ? typedJs : eslint).calculateConfigForFile(file);
       const active = Object.fromEntries(
         Object.entries(rules)
           .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) !== 0)

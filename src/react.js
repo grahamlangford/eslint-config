@@ -1,5 +1,4 @@
 import { fixupConfigRules } from "@eslint/compat";
-import shopify from "@shopify/eslint-plugin";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactPlugin from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -23,7 +22,6 @@ const reactPreset = [
   {
     name: "@grahamlangford/react/rules",
     files,
-    plugins: { "@shopify": shopify },
     languageOptions: { globals: globals.browser },
     settings: { react: { version: "detect" } },
     rules: {
@@ -56,7 +54,6 @@ const reactPreset = [
         },
       ],
       "react/jsx-max-depth": ["error", { max: 5 }],
-      "@shopify/react-hooks-strict-return": "error",
     },
   },
 ];
