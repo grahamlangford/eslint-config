@@ -8,7 +8,7 @@ import { configFiles, jsFiles, tsFiles } from "./globs.js";
 const nameReplacements = {
   replacements: {
     acc: false, arg: false, args: false, attrs: false, db: false, dev: false, dist: false, doc: false,
-    docs: false, el: false, env: false, envs: false, err: false, ev: false, evt: false,
+    docs: false, el: false, env: false, envs: false, err: false,
     ext: false, exts: false, fn: false, i: false, j: false, mod: false,
     num: false, obj: false, param: false, params: false, prev: false,
     prod: false, prop: false, props: false, ref: false, refs: false,
@@ -34,15 +34,6 @@ const opinionated = [
     files: jsFiles,
     // Accepts @extends, which TypeScript reads, as well as @augments.
     settings: { jsdoc: { tagNamePreference: { extends: "extends" } } },
-    rules: {
-      ...jsdoc.configs["flat/recommended-typescript-flavor-error"].rules,
-      // In type-checked JS a tag often exists only to give the type.
-      "jsdoc/require-param-description": "off",
-      "jsdoc/require-property-description": "off",
-      "jsdoc/require-returns-description": "off",
-      // A @returns {Generator} type already says it.
-      "jsdoc/require-yields": "off",
-    },
   },
   {
     name: "@grahamlangford/opinionated/rules",
@@ -54,10 +45,8 @@ const opinionated = [
       "max-nested-callbacks": ["error", 3],
       "max-lines": ["error", { max: 800, skipComments: true }],
       curly: ["error", "all"],
-      "no-param-reassign": [
-        "error",
-        { props: true, ignorePropertyModificationsFor: ["draft", "state"] },
-      ],
+      // DOM, rehype and Shiki APIs work by changing the object they pass in.
+      "no-param-reassign": ["error", { props: false }],
 
       "promise/prefer-await-to-then": "error",
 

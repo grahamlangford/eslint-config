@@ -1,4 +1,3 @@
-import noUnsanitized from "eslint-plugin-no-unsanitized";
 import security from "eslint-plugin-security";
 import tseslint from "typescript-eslint";
 
@@ -8,7 +7,6 @@ import tseslint from "typescript-eslint";
 export const devRelaxations = {
   plugins: {
     "@typescript-eslint": tseslint.plugin,
-    "no-unsanitized": noUnsanitized,
     security,
   },
   rules: {
@@ -25,7 +23,5 @@ export const devRelaxations = {
     "security/detect-child-process": "off",
     "security/detect-non-literal-regexp": "off",
     "security/detect-non-literal-require": "off",
-    "no-unsanitized/method": "off",
-    "no-unsanitized/property": "off",
   },
 };

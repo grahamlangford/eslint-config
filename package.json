@@ -18,16 +18,16 @@
   "exports": {
     ".": "./src/base.js",
     "./typescript": "./src/typescript.js",
-    "./typescript-js": "./src/typescriptJs.js",
     "./react": "./src/react.js",
     "./astro": "./src/astro.js",
     "./node": "./src/node.js",
     "./security": "./src/security.js",
     "./opinionated": "./src/opinionated.js",
+    "./scripts": "./src/scripts.js",
+    "./typescript-js": "./src/typescriptJs.js",
     "./tests": "./src/tests.js",
     "./tests-vitest": "./src/testsVitest.js",
     "./playwright": "./src/playwright.js",
-    "./scripts": "./src/scripts.js",
     "./package.json": "./package.json"
   },
   "publishConfig": {

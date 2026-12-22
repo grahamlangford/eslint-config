@@ -14,6 +14,11 @@ const playwrightPreset = [
     ...devRelaxations,
     name: "@grahamlangford/playwright/relaxations",
     files: playwrightFiles,
+    rules: {
+      ...devRelaxations.rules,
+      "no-unsanitized/method": "off",
+      "no-unsanitized/property": "off",
+    },
   },
   {
     ...playwright.configs["flat/recommended"],

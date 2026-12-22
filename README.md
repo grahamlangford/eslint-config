@@ -10,7 +10,7 @@ Requires ESLint 10.4 or later, and Node `^22.22.2` or `>=24.15.0`. `/astro` need
 |---|---|---|
 | `@grahamlangford/eslint-config` | `base`: core correctness rules, promise, import-x, regexp, a few sonarjs rules, unicorn's bug-catching rules, and checks on `eslint-disable` comments | none |
 | `/typescript` | typescript-eslint `strictTypeChecked` with tuned options, and a ban on disabling the type-safety rules | `typescript` (`<6.1`) |
-| `/typescript-js` | The type-aware rules for `.js` files that TypeScript checks through JSDoc. Needs `/typescript` | none |
+| `/typescript-js` | For `.js` files that TypeScript checks through JSDoc: the type-aware rules, scripts included, and no JSDoc descriptions required. Needs `/typescript` | none |
 | `/react` | eslint-plugin-react, react-hooks, you-might-not-need-an-effect, jsx-a11y strict, browser globals, a `dangerouslySetInnerHTML` ban, React taste rules | `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-jsx-a11y` |
 | `/astro` | eslint-plugin-astro with jsx-a11y strict and a `set:html` ban. Needs `/typescript` | `eslint-plugin-astro`, `eslint-plugin-jsx-a11y` |
 | `/node` | eslint-plugin-n rules and Node globals, for code that runs on Node | none |
@@ -55,9 +55,9 @@ export default defineConfig(
   security,
   opinionated,
   { files: scriptFiles, extends: [node] },
+  scripts,
   tests,
   playwright,
-  scripts,
 );
 ```
 
@@ -84,9 +84,10 @@ Some plugins that `/react` and `/astro` need don't list ESLint 10 as a supported
 A rule's options replace earlier ones instead of merging, and a later config wins.
 
 1. `base` first. The other presets assume its plugins are registered.
-2. `typescript`, then `typescript-js` if you use it, then the one-line `tsconfigRootDir` block, then framework presets.
+2. `typescript`, then the one-line `tsconfigRootDir` block, then framework presets.
 3. `security`, then `opinionated`.
-4. `tests`, `tests-vitest`, `playwright` and `scripts` last. They turn rules off for their files, so anything after them would turn those rules back on.
+4. `scripts`, then `typescript-js` if you use it. It turns the type-safety rules that `scripts` relaxes back on, because typed scripts can meet them.
+5. `tests`, `tests-vitest` and `playwright` last. They turn rules off for their files, so anything after them would turn those rules back on.
 
 ### Choosing files
 

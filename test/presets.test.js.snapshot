@@ -796,11 +796,7 @@ exports[`resolved rules > for a astro file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -1184,8 +1180,6 @@ exports[`resolved rules > for a astro file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -1641,6 +1635,9 @@ exports[`resolved rules > for a js file 1`] = `
   "jsdoc/require-next-type": [
     2
   ],
+  "jsdoc/require-param-description": [
+    2
+  ],
   "jsdoc/require-param-name": [
     2
   ],
@@ -1648,6 +1645,9 @@ exports[`resolved rules > for a js file 1`] = `
     2
   ],
   "jsdoc/require-property": [
+    2
+  ],
+  "jsdoc/require-property-description": [
     2
   ],
   "jsdoc/require-property-name": [
@@ -1659,10 +1659,16 @@ exports[`resolved rules > for a js file 1`] = `
   "jsdoc/require-returns-check": [
     2
   ],
+  "jsdoc/require-returns-description": [
+    2
+  ],
   "jsdoc/require-returns-type": [
     2
   ],
   "jsdoc/require-throws-type": [
+    2
+  ],
+  "jsdoc/require-yields": [
     2
   ],
   "jsdoc/require-yields-check": [
@@ -1990,11 +1996,7 @@ exports[`resolved rules > for a js file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -2553,8 +2555,6 @@ exports[`resolved rules > for a js file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -3470,11 +3470,7 @@ exports[`resolved rules > for a playwright file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -4146,8 +4142,6 @@ exports[`resolved rules > for a playwright file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -4594,6 +4588,9 @@ exports[`resolved rules > for a script file 1`] = `
   "jsdoc/require-next-type": [
     2
   ],
+  "jsdoc/require-param-description": [
+    2
+  ],
   "jsdoc/require-param-name": [
     2
   ],
@@ -4601,6 +4598,9 @@ exports[`resolved rules > for a script file 1`] = `
     2
   ],
   "jsdoc/require-property": [
+    2
+  ],
+  "jsdoc/require-property-description": [
     2
   ],
   "jsdoc/require-property-name": [
@@ -4612,10 +4612,16 @@ exports[`resolved rules > for a script file 1`] = `
   "jsdoc/require-returns-check": [
     2
   ],
+  "jsdoc/require-returns-description": [
+    2
+  ],
   "jsdoc/require-returns-type": [
     2
   ],
   "jsdoc/require-throws-type": [
+    2
+  ],
+  "jsdoc/require-yields": [
     2
   ],
   "jsdoc/require-yields-check": [
@@ -4939,11 +4945,7 @@ exports[`resolved rules > for a script file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -5015,6 +5017,12 @@ exports[`resolved rules > for a script file 1`] = `
     {
       "disallowArithmeticOperators": false
     }
+  ],
+  "no-unsanitized/method": [
+    2
+  ],
+  "no-unsanitized/property": [
+    2
   ],
   "no-unused-labels": [
     2
@@ -5488,8 +5496,6 @@ exports[`resolved rules > for a script file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -6451,11 +6457,7 @@ exports[`resolved rules > for a ts file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -7000,8 +7002,6 @@ exports[`resolved rules > for a ts file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -7963,11 +7963,7 @@ exports[`resolved rules > for a tsx file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -8512,8 +8508,6 @@ exports[`resolved rules > for a tsx file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,
@@ -10269,11 +10263,7 @@ exports[`resolved rules > for a vitest file 1`] = `
   "no-param-reassign": [
     2,
     {
-      "props": true,
-      "ignorePropertyModificationsFor": [
-        "draft",
-        "state"
-      ]
+      "props": false
     }
   ],
   "no-prototype-builtins": [
@@ -10803,8 +10793,6 @@ exports[`resolved rules > for a vitest file 1`] = `
         "env": false,
         "envs": false,
         "err": false,
-        "ev": false,
-        "evt": false,
         "ext": false,
         "exts": false,
         "fn": false,

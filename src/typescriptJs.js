@@ -5,7 +5,8 @@ import { typescriptRules } from "./typescriptRules.js";
 
 /**
  * Type-aware rules for JavaScript that TypeScript checks through JSDoc. Use after
- * typescript, which turns them off for JS. The tsconfig must include every linted JS file.
+ * opinionated and scripts, whose settings suit untyped JS, and before the test presets.
+ * The tsconfig must include every linted JS file.
  */
 const typescriptJs = [
   {
@@ -23,6 +24,12 @@ const typescriptJs = [
           .map((config) => config.rules),
       ),
       ...typescriptRules,
+
+      // A tag often exists only to give the type, and a Generator type covers @yields.
+      "jsdoc/require-param-description": "off",
+      "jsdoc/require-property-description": "off",
+      "jsdoc/require-returns-description": "off",
+      "jsdoc/require-yields": "off",
     },
   },
 ];

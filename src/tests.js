@@ -15,6 +15,8 @@ const tests = [
     files: testFiles,
     rules: {
       ...devRelaxations.rules,
+      "no-unsanitized/method": "off",
+      "no-unsanitized/property": "off",
       // Tests import deprecated APIs to test them, and their types are looser.
       "@typescript-eslint/no-deprecated": "off",
       "@typescript-eslint/no-unnecessary-condition": "off",

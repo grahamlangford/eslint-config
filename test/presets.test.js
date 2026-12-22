@@ -32,10 +32,10 @@ const allPresets = [
   ...node,
   ...security,
   ...opinionated,
+  ...scripts,
   ...tests,
   ...testsVitest,
   ...playwright,
-  ...scripts,
 ];
 
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
@@ -52,11 +52,12 @@ const typedJs = new ESLint({
   ],
 });
 
-// Every preset in README order, with typescript-js in its place.
+// Every preset, with typescript-js where the README puts it.
+const afterScripts = allPresets.indexOf(scripts.at(-1)) + 1;
 const allTyped = new ESLint({
   cwd,
   overrideConfigFile: true,
-  overrideConfig: [...base, ...typescript, ...typescriptJs, ...allPresets.slice(base.length + typescript.length)],
+  overrideConfig: allPresets.toSpliced(afterScripts, 0, ...typescriptJs),
 });
 
 const results = new Map();
@@ -127,21 +128,69 @@ describe("presets on ESLint 10", () => {
     }
   });
 
-  it("typescript-js keeps the test and script relaxations when every preset is on", async () => {
-    for (const file of ["scripts/build.js", "src/math.test.js"]) {
-      const { rules } = await allTyped.calculateConfigForFile(file);
-      assert.equal(rules["@typescript-eslint/no-floating-promises"][0], 2, file);
-      assert.equal(rules["@typescript-eslint/no-unsafe-assignment"][0], 0, file);
+  it("typescript-js undoes the script relaxations but keeps the test ones", async () => {
+    const level = async (file, rule) => (await allTyped.calculateConfigForFile(file)).rules[rule][0];
+    for (const rule of [
+      "no-explicit-any",
+      "no-non-null-assertion",
+      "no-unsafe-argument",
+      "no-unsafe-assignment",
+      "no-unsafe-call",
+      "no-unsafe-member-access",
+      "no-unsafe-return",
+    ]) {
+      for (const file of ["scripts/build.js", "tool.config.js", ".toolrc.mjs"]) {
+        assert.equal(await level(file, `@typescript-eslint/${rule}`), 2, `${rule} in ${file}`);
+      }
+      assert.equal(await level("src/math.test.js", `@typescript-eslint/${rule}`), 0, rule);
+    }
+    assert.equal(await level("scripts/build.js", "no-console"), 0);
+  });
+
+  it("JS needs JSDoc descriptions unless TypeScript checks it", async () => {
+    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))].toSorted(), [
+      "jsdoc/require-param-description",
+      "jsdoc/require-property-description",
+      "jsdoc/require-returns-description",
+      "jsdoc/require-yields",
+    ]);
+    const [{ messages }] = await allTyped.lintFiles(["src/jsdocTags.js"]);
+    assert.deepEqual(messages, []);
+  });
+
+  it("base accepts RegExp.escape", async () => {
+    const [{ messages }] = await eslint.lintText('export const dot = RegExp.escape(".");\n', {
+      filePath: "src/escape.js",
+    });
+    assert.deepEqual(messages, []);
+  });
+
+  it("opinionated bans short names for events", async () => {
+    for (const name of ["e", "ev", "evt"]) {
+      const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
+        filePath: "src/handler.js",
+      });
+      assert.deepEqual(messages.map((m) => m.ruleId), ["unicorn/name-replacements"], name);
+    }
+  });
+
+  it("opinionated bans reassigning a parameter, not changing its properties", async () => {
+    const code = "export const f = (node) => {\n  node.a = 1;\n  node = null;\n  return node;\n};\n";
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/reassign.js" });
+    assert.deepEqual(messages.filter((m) => m.ruleId === "no-param-reassign").map((m) => m.line), [3]);
+  });
+
+  it("only test files may write raw HTML", async () => {
+    for (const [file, expected] of [["scripts/build.js", 2], ["src/math.test.ts", 0], ["src/login.e2e.ts", 0]]) {
+      const { rules } = await eslint.calculateConfigForFile(file);
+      assert.equal(rules["no-unsanitized/method"][0], expected, file);
+      assert.equal(rules["no-unsanitized/property"][0], expected, file);
     }
   });
 
   it("typescript-js is a public subpath", async () => {
     const { default: published } = await import("@grahamlangford/eslint-config/typescript-js");
     assert.equal(published, typescriptJs);
-  });
-
-  it("opinionated accepts type-only JSDoc and @extends in JS files", async () => {
-    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))], []);
   });
 
   it("opinionated leaves side-effect and type-only imports alone", async () => {
