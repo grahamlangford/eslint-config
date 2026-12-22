@@ -150,6 +150,47 @@ describe("presets on ESLint 10", () => {
     assert.equal(await level("scripts/build.ts", "no-console"), 0);
   });
 
+  it("JS needs JSDoc descriptions unless TypeScript checks it", async () => {
+    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))].toSorted(), [
+      "jsdoc/require-param-description",
+      "jsdoc/require-property-description",
+      "jsdoc/require-returns-description",
+      "jsdoc/require-yields",
+    ]);
+    const [{ messages }] = await allTyped.lintFiles(["src/jsdocTags.js"]);
+    assert.deepEqual(messages, []);
+  });
+
+  it("base accepts RegExp.escape", async () => {
+    const [{ messages }] = await eslint.lintText('export const dot = RegExp.escape(".");\n', {
+      filePath: "src/escape.js",
+    });
+    assert.deepEqual(messages, []);
+  });
+
+  it("opinionated bans short names for events", async () => {
+    for (const name of ["e", "ev", "evt"]) {
+      const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
+        filePath: "src/handler.js",
+      });
+      assert.deepEqual(messages.map((m) => m.ruleId), ["unicorn/name-replacements"], name);
+    }
+  });
+
+  it("opinionated bans reassigning a parameter, not changing its properties", async () => {
+    const code = "export const f = (node) => {\n  node.a = 1;\n  node = null;\n  return node;\n};\n";
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/reassign.js" });
+    assert.deepEqual(messages.filter((m) => m.ruleId === "no-param-reassign").map((m) => m.line), [3]);
+  });
+
+  it("only test files may write raw HTML", async () => {
+    for (const [file, expected] of [["scripts/build.js", 2], ["src/math.test.ts", 0], ["src/login.e2e.ts", 0]]) {
+      const { rules } = await eslint.calculateConfigForFile(file);
+      assert.equal(rules["no-unsanitized/method"][0], expected, file);
+      assert.equal(rules["no-unsanitized/property"][0], expected, file);
+    }
+  });
+
   it("typescript-js is a public subpath", async () => {
     const { default: published } = await import("@grahamlangford/eslint-config/typescript-js");
     assert.equal(published, typescriptJs);
