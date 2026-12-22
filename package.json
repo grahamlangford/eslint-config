@@ -10,7 +10,10 @@
   ],
   "license": "MIT",
   "author": "Graham Langford",
-  "repository": "github:grahamlangford/eslint-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grahamlangford/eslint-config.git"
+  },
   "type": "module",
   "files": [
     "src",

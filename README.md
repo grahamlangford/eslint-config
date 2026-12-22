@@ -133,6 +133,15 @@ A changed snapshot in `test/presets.test.js.snapshot` shows which rules a change
 dir=$(mktemp -d) && pnpm pack --pack-destination "$dir" && node scripts/consumerCheck.mjs "$dir"/*.tgz floor
 ```
 
+### Releasing
+
+1. In a PR, set the new version in `package.json` and describe it in `CHANGELOG.md`.
+2. Once it's merged, tag that commit on `main` and push the tag, for example `git tag v0.1.1 && git push origin v0.1.1`.
+3. `.github/workflows/publish.yml` checks the package and stages it on npm.
+4. Approve it with 2FA in the Staged Packages tab on npmjs.com, or with `npm stage approve <stage-id>`. Nobody can install it until then.
+
+npm trusts the workflow file and its `npm` environment directly, so there is no token to store. Renaming either one breaks publishing until the trusted publisher on npmjs.com is replaced.
+
 ## License
 
 MIT
