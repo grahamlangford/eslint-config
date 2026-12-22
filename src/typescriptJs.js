@@ -24,6 +24,8 @@ const typescriptJs = [
           .map((config) => config.rules),
       ),
       ...typescriptRules,
+      // typescript-eslint turns this off, but its own version misses self.setTimeout.
+      "no-implied-eval": "error",
 
       // A tag often exists only to give the type, and a Generator type covers @yields.
       "jsdoc/require-param-description": "off",

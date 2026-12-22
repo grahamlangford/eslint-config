@@ -28,6 +28,11 @@ const opinionated = [
     ...jsdoc.configs["flat/recommended-typescript-error"],
     name: "@grahamlangford/opinionated/jsdoc-ts",
     files: [...tsFiles, "**/*.astro"],
+    rules: {
+      ...jsdoc.configs["flat/recommended-typescript-error"].rules,
+      // A Generator return type covers @yields.
+      "jsdoc/require-yields": "off",
+    },
   },
   {
     // JS files carry their types in JSDoc, so @type and @typedef are allowed there.

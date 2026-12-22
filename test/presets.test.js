@@ -116,6 +116,20 @@ describe("presets on ESLint 10", () => {
     }
   });
 
+  it("TypeScript generators need no @yields tag", async () => {
+    const code = '/** Lists names. */\nexport function* names(): Generator<string> {\n  yield "x";\n}\n';
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/cycleTsB.ts" });
+    assert.deepEqual(messages, []);
+  });
+
+  it("TypeScript rejects @extends and @augments, which repeat the class syntax", async () => {
+    for (const tag of ["extends", "augments"]) {
+      const code = `/** @${tag} Map */\nexport class Registry extends Map {}\n`;
+      const [{ messages }] = await eslint.lintText(code, { filePath: "src/cycleTsB.ts" });
+      assert.deepEqual(messages.map((m) => m.ruleId), ["jsdoc/check-tag-names"], tag);
+    }
+  });
+
   it("only test files relax the type-safety and raw-HTML rules", async () => {
     const levels = async (file) => {
       const { rules } = await allTyped.calculateConfigForFile(file);
@@ -174,6 +188,11 @@ describe("presets on ESLint 10", () => {
     assert.deepEqual(messages.filter((m) => m.ruleId === "no-param-reassign").map((m) => m.line), [3]);
   });
 
+  it("typescript-js keeps security's eval ban", async () => {
+    const { rules } = await allTyped.calculateConfigForFile("src/typedBad.js");
+    assert.equal(rules["no-implied-eval"][0], 2);
+  });
+
   it("typescript-js is a public subpath", async () => {
     const { default: published } = await import("@grahamlangford/eslint-config/typescript-js");
     assert.equal(published, typescriptJs);
@@ -202,6 +221,8 @@ describe("presets on ESLint 10", () => {
     ]) {
       assert.deepEqual(await filenameRules(file), [], file);
     }
+    const [config] = await eslint.lintText("export const f = (env) => env;\n", { filePath: "tool.config.js" });
+    assert.deepEqual(config.messages, []);
     for (const extension of ["ts", "mts", "cts"]) {
       const { rules } = await eslint.calculateConfigForFile(`types/tmp-dir.d.${extension}`);
       assert.equal(rules["unicorn/filename-case"][0], 0, extension);

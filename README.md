@@ -113,7 +113,7 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 
 ## Versioning
 
-Before 1.0, a minor release can report new errors, drop support for a dependency version or change the preset order. A patch release doesn't. The plugins are pinned to exact versions, so new rules arrive only with a release of this package. [CHANGELOG.md](./CHANGELOG.md) lists what changed.
+Before 1.0, a minor release can report new errors, drop support for a dependency version or change the preset order. A patch release doesn't. The bundled plugins are pinned to exact versions, so their new rules arrive only with a release of this package. Plugins you install yourself, such as `eslint-plugin-react`, can add rules when you update them. [CHANGELOG.md](./CHANGELOG.md) lists what changed.
 
 ## Development
 

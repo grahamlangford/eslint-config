@@ -591,9 +591,6 @@ exports[`resolved rules > for a astro file 1`] = `
   "jsdoc/require-throws-type": [
     2
   ],
-  "jsdoc/require-yields": [
-    2
-  ],
   "jsdoc/require-yields-check": [
     2
   ],
@@ -3193,9 +3190,6 @@ exports[`resolved rules > for a playwright file 1`] = `
     2
   ],
   "jsdoc/require-throws-type": [
-    2
-  ],
-  "jsdoc/require-yields": [
     2
   ],
   "jsdoc/require-yields-check": [
@@ -6169,9 +6163,6 @@ exports[`resolved rules > for a ts file 1`] = `
   "jsdoc/require-throws-type": [
     2
   ],
-  "jsdoc/require-yields": [
-    2
-  ],
   "jsdoc/require-yields-check": [
     2
   ],
@@ -7674,9 +7665,6 @@ exports[`resolved rules > for a tsx file 1`] = `
     2
   ],
   "jsdoc/require-throws-type": [
-    2
-  ],
-  "jsdoc/require-yields": [
     2
   ],
   "jsdoc/require-yields-check": [
@@ -9468,6 +9456,9 @@ exports[`resolved rules > for a typedJs file 1`] = `
       "exceptions": []
     }
   ],
+  "no-implied-eval": [
+    2
+  ],
   "no-import-assign": [
     2
   ],
@@ -10698,9 +10689,6 @@ exports[`resolved rules > for a vitest file 1`] = `
     2
   ],
   "jsdoc/require-throws-type": [
-    2
-  ],
-  "jsdoc/require-yields": [
     2
   ],
   "jsdoc/require-yields-check": [
