@@ -17,6 +17,8 @@ const nameReplacements = {
   allowList: { e2e: true },
 };
 
+const filenameCases = { camelCase: true, pascalCase: true };
+
 /**
  * Matters of taste that need no framework plugin. Put it after the framework
  * presets and before tests, playwright and scripts, which relax some of its rules.
@@ -54,7 +56,7 @@ const opinionated = [
 
       "unicorn/filename-case": [
         "error",
-        { cases: { camelCase: true, pascalCase: true }, checkDirectories: false },
+        { cases: filenameCases, checkDirectories: false },
       ],
       "unicorn/name-replacements": ["error", nameReplacements],
 
@@ -75,7 +77,7 @@ const opinionated = [
     rules: {
       "unicorn/filename-case": [
         "error",
-        { cases: { camelCase: true, pascalCase: true, kebabCase: true }, checkDirectories: false },
+        { cases: { ...filenameCases, kebabCase: true }, checkDirectories: false },
       ],
     },
   },

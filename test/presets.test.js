@@ -40,18 +40,6 @@ const allPresets = [
 
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
 
-// Separate from allPresets, which covers JS files without type-aware rules.
-const typedJs = new ESLint({
-  cwd,
-  overrideConfigFile: true,
-  overrideConfig: [
-    ...base,
-    ...typescript,
-    ...typescriptJs,
-    { languageOptions: { parserOptions: { tsconfigRootDir: cwd } } },
-  ],
-});
-
 // Every preset, with typescript-js where the README puts it.
 const afterOpinionated = allPresets.indexOf(opinionated.at(-1)) + 1;
 const allTyped = new ESLint({
@@ -117,37 +105,40 @@ describe("presets on ESLint 10", () => {
   });
 
   it("typescript-js runs the tuned type-aware rules on JS files", async () => {
-    const [{ messages }] = await typedJs.lintFiles(["src/typedBad.js"]);
+    const [{ messages }] = await allTyped.lintFiles(["src/typedBad.js"]);
     // The number in a template on line 4 is fine only under the tuned options.
     assert.deepEqual(messages.map((m) => [m.line, m.ruleId]), [
       [4, "@typescript-eslint/no-floating-promises"],
     ]);
     for (const extension of ["js", "jsx", "mjs", "cjs"]) {
-      const { rules } = await typedJs.calculateConfigForFile(`src/typedBad.${extension}`);
+      const { rules } = await allTyped.calculateConfigForFile(`src/typedBad.${extension}`);
       assert.equal(rules["@typescript-eslint/no-floating-promises"][0], 2, extension);
     }
   });
 
-  it("only test files relax the type-safety rules", async () => {
-    const level = async (file, rule) => (await allTyped.calculateConfigForFile(file)).rules[rule][0];
-    for (const rule of [
-      "no-explicit-any",
-      "no-non-null-assertion",
-      "no-unsafe-argument",
-      "no-unsafe-assignment",
-      "no-unsafe-call",
-      "no-unsafe-member-access",
-      "no-unsafe-return",
-    ]) {
-      const id = `@typescript-eslint/${rule}`;
-      for (const file of ["scripts/build.js", "scripts/build.ts", "tool.config.js", "vite.config.ts", ".toolrc.mjs"]) {
-        assert.equal(await level(file, id), 2, `${rule} in ${file}`);
-      }
-      for (const file of ["src/math.test.js", "src/math.test.ts", "scripts/build.test.ts", "src/login.e2e.ts"]) {
-        assert.equal(await level(file, id), 0, `${rule} in ${file}`);
-      }
+  it("only test files relax the type-safety and raw-HTML rules", async () => {
+    const levels = async (file) => {
+      const { rules } = await allTyped.calculateConfigForFile(file);
+      return [
+        "@typescript-eslint/no-explicit-any",
+        "@typescript-eslint/no-non-null-assertion",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "no-unsanitized/method",
+        "no-unsanitized/property",
+      ].map((rule) => rules[rule][0]);
+    };
+    for (const file of ["scripts/build.js", "scripts/build.ts", "tool.config.js", "vite.config.ts", ".toolrc.mjs"]) {
+      assert.deepEqual(await levels(file), Array(9).fill(2), file);
     }
-    assert.equal(await level("scripts/build.ts", "no-console"), 0);
+    for (const file of ["src/math.test.js", "src/math.test.ts", "scripts/build.test.ts", "src/login.e2e.ts"]) {
+      assert.deepEqual(await levels(file), Array(9).fill(0), file);
+    }
+    const { rules } = await allTyped.calculateConfigForFile("scripts/build.ts");
+    assert.equal(rules["no-console"][0], 0);
   });
 
   it("JS needs JSDoc descriptions unless TypeScript checks it", async () => {
@@ -181,14 +172,6 @@ describe("presets on ESLint 10", () => {
     const code = "export const f = (node) => {\n  node.a = 1;\n  node = null;\n  return node;\n};\n";
     const [{ messages }] = await eslint.lintText(code, { filePath: "src/reassign.js" });
     assert.deepEqual(messages.filter((m) => m.ruleId === "no-param-reassign").map((m) => m.line), [3]);
-  });
-
-  it("only test files may write raw HTML", async () => {
-    for (const [file, expected] of [["scripts/build.js", 2], ["src/math.test.ts", 0], ["src/login.e2e.ts", 0]]) {
-      const { rules } = await eslint.calculateConfigForFile(file);
-      assert.equal(rules["no-unsanitized/method"][0], expected, file);
-      assert.equal(rules["no-unsanitized/property"][0], expected, file);
-    }
   });
 
   it("typescript-js is a public subpath", async () => {
@@ -365,7 +348,7 @@ describe("resolved rules", () => {
   };
   for (const [kind, file] of Object.entries(files)) {
     it(`for a ${kind} file`, async (t) => {
-      const { rules } = await (kind === "typedJs" ? typedJs : eslint).calculateConfigForFile(file);
+      const { rules } = await (kind === "typedJs" ? allTyped : eslint).calculateConfigForFile(file);
       const active = Object.fromEntries(
         Object.entries(rules)
           .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) !== 0)

@@ -8898,8 +8898,166 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "@typescript-eslint/use-unknown-in-catch-callback-variable": [
     2
   ],
+  "astro/jsx-a11y/alt-text": [
+    2
+  ],
+  "astro/jsx-a11y/anchor-has-content": [
+    2
+  ],
+  "astro/jsx-a11y/anchor-is-valid": [
+    2
+  ],
+  "astro/jsx-a11y/aria-activedescendant-has-tabindex": [
+    2
+  ],
+  "astro/jsx-a11y/aria-props": [
+    2
+  ],
+  "astro/jsx-a11y/aria-proptypes": [
+    2
+  ],
+  "astro/jsx-a11y/aria-role": [
+    2
+  ],
+  "astro/jsx-a11y/aria-unsupported-elements": [
+    2
+  ],
+  "astro/jsx-a11y/autocomplete-valid": [
+    2
+  ],
+  "astro/jsx-a11y/click-events-have-key-events": [
+    2
+  ],
+  "astro/jsx-a11y/heading-has-content": [
+    2
+  ],
+  "astro/jsx-a11y/html-has-lang": [
+    2
+  ],
+  "astro/jsx-a11y/iframe-has-title": [
+    2
+  ],
+  "astro/jsx-a11y/img-redundant-alt": [
+    2
+  ],
+  "astro/jsx-a11y/interactive-supports-focus": [
+    2,
+    {
+      "tabbable": [
+        "button",
+        "checkbox",
+        "link",
+        "progressbar",
+        "searchbox",
+        "slider",
+        "spinbutton",
+        "switch",
+        "textbox"
+      ]
+    }
+  ],
+  "astro/jsx-a11y/label-has-associated-control": [
+    2
+  ],
+  "astro/jsx-a11y/media-has-caption": [
+    2
+  ],
+  "astro/jsx-a11y/mouse-events-have-key-events": [
+    2
+  ],
+  "astro/jsx-a11y/no-access-key": [
+    2
+  ],
+  "astro/jsx-a11y/no-autofocus": [
+    2
+  ],
+  "astro/jsx-a11y/no-distracting-elements": [
+    2
+  ],
+  "astro/jsx-a11y/no-interactive-element-to-noninteractive-role": [
+    2
+  ],
+  "astro/jsx-a11y/no-noninteractive-element-interactions": [
+    2,
+    {
+      "body": [
+        "onError",
+        "onLoad"
+      ],
+      "iframe": [
+        "onError",
+        "onLoad"
+      ],
+      "img": [
+        "onError",
+        "onLoad"
+      ]
+    }
+  ],
+  "astro/jsx-a11y/no-noninteractive-element-to-interactive-role": [
+    2
+  ],
+  "astro/jsx-a11y/no-noninteractive-tabindex": [
+    2
+  ],
+  "astro/jsx-a11y/no-redundant-roles": [
+    2
+  ],
+  "astro/jsx-a11y/no-static-element-interactions": [
+    2
+  ],
+  "astro/jsx-a11y/role-has-required-aria-props": [
+    2
+  ],
+  "astro/jsx-a11y/role-supports-aria-props": [
+    2
+  ],
+  "astro/jsx-a11y/scope": [
+    2
+  ],
+  "astro/jsx-a11y/tabindex-no-positive": [
+    2
+  ],
+  "astro/missing-client-only-directive-value": [
+    2
+  ],
+  "astro/no-conflict-set-directives": [
+    2
+  ],
+  "astro/no-deprecated-astro-canonicalurl": [
+    2
+  ],
+  "astro/no-deprecated-astro-fetchcontent": [
+    2
+  ],
+  "astro/no-deprecated-astro-resolve": [
+    2
+  ],
+  "astro/no-deprecated-getentrybyslug": [
+    2
+  ],
+  "astro/no-exports-from-components": [
+    2
+  ],
+  "astro/no-prerender-export-outside-pages": [
+    2
+  ],
+  "astro/no-set-html-directive": [
+    2
+  ],
+  "astro/no-unused-define-vars-in-style": [
+    2
+  ],
+  "complexity": [
+    2,
+    15
+  ],
   "constructor-super": [
     2
+  ],
+  "curly": [
+    2,
+    "all"
   ],
   "eqeqeq": [
     2,
@@ -8923,6 +9081,9 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "import-x/no-amd": [
     2
   ],
+  "import-x/no-anonymous-default-export": [
+    2
+  ],
   "import-x/no-cycle": [
     2,
     {
@@ -8938,6 +9099,263 @@ exports[`resolved rules > for a typedJs file 1`] = `
     2
   ],
   "import-x/no-useless-path-segments": [
+    2
+  ],
+  "jsdoc/check-access": [
+    2
+  ],
+  "jsdoc/check-alignment": [
+    2
+  ],
+  "jsdoc/check-param-names": [
+    2
+  ],
+  "jsdoc/check-property-names": [
+    2
+  ],
+  "jsdoc/check-tag-names": [
+    2
+  ],
+  "jsdoc/check-types": [
+    2
+  ],
+  "jsdoc/check-values": [
+    2
+  ],
+  "jsdoc/empty-tags": [
+    2
+  ],
+  "jsdoc/escape-inline-tags": [
+    2
+  ],
+  "jsdoc/implements-on-classes": [
+    2
+  ],
+  "jsdoc/multiline-blocks": [
+    2
+  ],
+  "jsdoc/no-blank-block-descriptions": [
+    2
+  ],
+  "jsdoc/no-blank-blocks": [
+    2
+  ],
+  "jsdoc/no-defaults": [
+    2
+  ],
+  "jsdoc/no-multi-asterisks": [
+    2
+  ],
+  "jsdoc/reject-any-type": [
+    2
+  ],
+  "jsdoc/reject-function-type": [
+    2
+  ],
+  "jsdoc/require-asterisk-prefix": [
+    2
+  ],
+  "jsdoc/require-hyphen-before-param-description": [
+    2,
+    "never"
+  ],
+  "jsdoc/require-next-type": [
+    2
+  ],
+  "jsdoc/require-param-name": [
+    2
+  ],
+  "jsdoc/require-param-type": [
+    2
+  ],
+  "jsdoc/require-property": [
+    2
+  ],
+  "jsdoc/require-property-name": [
+    2
+  ],
+  "jsdoc/require-property-type": [
+    2
+  ],
+  "jsdoc/require-returns-check": [
+    2
+  ],
+  "jsdoc/require-returns-type": [
+    2
+  ],
+  "jsdoc/require-throws-type": [
+    2
+  ],
+  "jsdoc/require-yields-check": [
+    2
+  ],
+  "jsdoc/require-yields-type": [
+    2
+  ],
+  "jsdoc/ts-ban-ts-comment": [
+    2
+  ],
+  "jsdoc/ts-no-empty-object-type": [
+    2
+  ],
+  "jsdoc/valid-types": [
+    2
+  ],
+  "jsx-a11y/alt-text": [
+    2
+  ],
+  "jsx-a11y/anchor-has-content": [
+    2
+  ],
+  "jsx-a11y/anchor-is-valid": [
+    2
+  ],
+  "jsx-a11y/aria-activedescendant-has-tabindex": [
+    2
+  ],
+  "jsx-a11y/aria-props": [
+    2
+  ],
+  "jsx-a11y/aria-proptypes": [
+    2
+  ],
+  "jsx-a11y/aria-role": [
+    2
+  ],
+  "jsx-a11y/aria-unsupported-elements": [
+    2
+  ],
+  "jsx-a11y/autocomplete-valid": [
+    2
+  ],
+  "jsx-a11y/click-events-have-key-events": [
+    2
+  ],
+  "jsx-a11y/heading-has-content": [
+    2
+  ],
+  "jsx-a11y/html-has-lang": [
+    2
+  ],
+  "jsx-a11y/iframe-has-title": [
+    2
+  ],
+  "jsx-a11y/img-redundant-alt": [
+    2
+  ],
+  "jsx-a11y/interactive-supports-focus": [
+    2,
+    {
+      "tabbable": [
+        "button",
+        "checkbox",
+        "link",
+        "progressbar",
+        "searchbox",
+        "slider",
+        "spinbutton",
+        "switch",
+        "textbox"
+      ]
+    }
+  ],
+  "jsx-a11y/label-has-associated-control": [
+    2
+  ],
+  "jsx-a11y/media-has-caption": [
+    2
+  ],
+  "jsx-a11y/mouse-events-have-key-events": [
+    2
+  ],
+  "jsx-a11y/no-access-key": [
+    2
+  ],
+  "jsx-a11y/no-autofocus": [
+    2
+  ],
+  "jsx-a11y/no-distracting-elements": [
+    2
+  ],
+  "jsx-a11y/no-interactive-element-to-noninteractive-role": [
+    2
+  ],
+  "jsx-a11y/no-noninteractive-element-interactions": [
+    2,
+    {
+      "body": [
+        "onError",
+        "onLoad"
+      ],
+      "iframe": [
+        "onError",
+        "onLoad"
+      ],
+      "img": [
+        "onError",
+        "onLoad"
+      ]
+    }
+  ],
+  "jsx-a11y/no-noninteractive-element-to-interactive-role": [
+    2
+  ],
+  "jsx-a11y/no-noninteractive-tabindex": [
+    2
+  ],
+  "jsx-a11y/no-redundant-roles": [
+    2
+  ],
+  "jsx-a11y/no-static-element-interactions": [
+    2
+  ],
+  "jsx-a11y/role-has-required-aria-props": [
+    2
+  ],
+  "jsx-a11y/role-supports-aria-props": [
+    2
+  ],
+  "jsx-a11y/scope": [
+    2
+  ],
+  "jsx-a11y/tabindex-no-positive": [
+    2
+  ],
+  "max-depth": [
+    2,
+    4
+  ],
+  "max-lines": [
+    2,
+    {
+      "max": 800,
+      "skipComments": true
+    }
+  ],
+  "max-nested-callbacks": [
+    2,
+    3
+  ],
+  "max-params": [
+    2,
+    4
+  ],
+  "n/no-deprecated-api": [
+    2
+  ],
+  "n/no-new-require": [
+    2
+  ],
+  "n/no-path-concat": [
+    2
+  ],
+  "n/prefer-promises/dns": [
+    2
+  ],
+  "n/prefer-promises/fs": [
+    2
+  ],
+  "n/process-exit-as-throw": [
     2
   ],
   "no-async-promise-executor": [
@@ -9021,6 +9439,12 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "no-empty-static-block": [
     2
   ],
+  "no-eval": [
+    2,
+    {
+      "allowIndirect": false
+    }
+  ],
   "no-ex-assign": [
     2
   ],
@@ -9066,6 +9490,9 @@ exports[`resolved rules > for a typedJs file 1`] = `
       "allowEscape": false
     }
   ],
+  "no-new-func": [
+    2
+  ],
   "no-new-native-nonconstructor": [
     2
   ],
@@ -9078,6 +9505,12 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "no-octal": [
     2
   ],
+  "no-param-reassign": [
+    2,
+    {
+      "props": false
+    }
+  ],
   "no-prototype-builtins": [
     2
   ],
@@ -9089,6 +9522,13 @@ exports[`resolved rules > for a typedJs file 1`] = `
   ],
   "no-regex-spaces": [
     2
+  ],
+  "no-restricted-syntax": [
+    2,
+    {
+      "selector": ":matches(Identifier, JSXIdentifier)[name='dangerouslySetInnerHTML'], Literal[value='dangerouslySetInnerHTML']",
+      "message": "Raw HTML bypasses React's escaping. Render elements instead."
+    }
   ],
   "no-self-assign": [
     2,
@@ -9141,6 +9581,12 @@ exports[`resolved rules > for a typedJs file 1`] = `
       "disallowArithmeticOperators": false
     }
   ],
+  "no-unsanitized/method": [
+    2
+  ],
+  "no-unsanitized/property": [
+    2
+  ],
   "no-unused-labels": [
     2
   ],
@@ -9190,7 +9636,178 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "promise/param-names": [
     2
   ],
+  "promise/prefer-await-to-then": [
+    2
+  ],
   "promise/valid-params": [
+    2
+  ],
+  "react-hooks/config": [
+    2
+  ],
+  "react-hooks/error-boundaries": [
+    2
+  ],
+  "react-hooks/exhaustive-deps": [
+    2
+  ],
+  "react-hooks/gating": [
+    2
+  ],
+  "react-hooks/globals": [
+    2
+  ],
+  "react-hooks/immutability": [
+    2
+  ],
+  "react-hooks/incompatible-library": [
+    1
+  ],
+  "react-hooks/preserve-manual-memoization": [
+    2
+  ],
+  "react-hooks/purity": [
+    2
+  ],
+  "react-hooks/refs": [
+    2
+  ],
+  "react-hooks/rules-of-hooks": [
+    2
+  ],
+  "react-hooks/set-state-in-effect": [
+    2
+  ],
+  "react-hooks/set-state-in-render": [
+    2
+  ],
+  "react-hooks/static-components": [
+    2
+  ],
+  "react-hooks/unsupported-syntax": [
+    1
+  ],
+  "react-hooks/use-memo": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-adjust-state-on-prop-change": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-chain-state-updates": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-derived-state": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-event-handler": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-external-store-subscription": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-initialize-state": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-pass-data-to-parent": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-pass-live-state-to-parent": [
+    2
+  ],
+  "react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change": [
+    2
+  ],
+  "react/display-name": [
+    2
+  ],
+  "react/forbid-elements": [
+    2,
+    {
+      "forbid": [
+        {
+          "element": "b",
+          "message": "use <strong> instead"
+        },
+        {
+          "element": "i",
+          "message": "use <em> instead"
+        }
+      ]
+    }
+  ],
+  "react/jsx-key": [
+    2
+  ],
+  "react/jsx-max-depth": [
+    2,
+    {
+      "max": 5
+    }
+  ],
+  "react/jsx-no-comment-textnodes": [
+    2
+  ],
+  "react/jsx-no-duplicate-props": [
+    2
+  ],
+  "react/jsx-no-target-blank": [
+    2
+  ],
+  "react/jsx-no-undef": [
+    2
+  ],
+  "react/jsx-no-useless-fragment": [
+    2,
+    {
+      "allowExpressions": true
+    }
+  ],
+  "react/jsx-uses-vars": [
+    2
+  ],
+  "react/no-array-index-key": [
+    2
+  ],
+  "react/no-children-prop": [
+    2
+  ],
+  "react/no-danger-with-children": [
+    2
+  ],
+  "react/no-deprecated": [
+    2
+  ],
+  "react/no-direct-mutation-state": [
+    2
+  ],
+  "react/no-find-dom-node": [
+    2
+  ],
+  "react/no-is-mounted": [
+    2
+  ],
+  "react/no-render-return-value": [
+    2
+  ],
+  "react/no-string-refs": [
+    2
+  ],
+  "react/no-unescaped-entities": [
+    2
+  ],
+  "react/no-unknown-property": [
+    2
+  ],
+  "react/no-unstable-nested-components": [
+    2,
+    {
+      "allowAsProps": true
+    }
+  ],
+  "react/no-unused-prop-types": [
+    2
+  ],
+  "react/require-render-return": [
     2
   ],
   "regexp/confusing-quantifier": [
@@ -9376,6 +9993,42 @@ exports[`resolved rules > for a typedJs file 1`] = `
   "require-yield": [
     2
   ],
+  "security/detect-bidi-characters": [
+    1
+  ],
+  "security/detect-buffer-noassert": [
+    1
+  ],
+  "security/detect-child-process": [
+    1
+  ],
+  "security/detect-disable-mustache-escape": [
+    1
+  ],
+  "security/detect-eval-with-expression": [
+    1
+  ],
+  "security/detect-invisible-characters": [
+    1
+  ],
+  "security/detect-new-buffer": [
+    1
+  ],
+  "security/detect-no-csrf-before-method-override": [
+    1
+  ],
+  "security/detect-non-literal-regexp": [
+    1
+  ],
+  "security/detect-non-literal-require": [
+    1
+  ],
+  "security/detect-possible-timing-attacks": [
+    1
+  ],
+  "security/detect-pseudoRandomBytes": [
+    1
+  ],
   "sonarjs/no-all-duplicated-branches": [
     2
   ],
@@ -9387,6 +10040,61 @@ exports[`resolved rules > for a typedJs file 1`] = `
   ],
   "unicorn/error-message": [
     2
+  ],
+  "unicorn/filename-case": [
+    2,
+    {
+      "cases": {
+        "camelCase": true,
+        "pascalCase": true
+      },
+      "checkDirectories": false
+    }
+  ],
+  "unicorn/name-replacements": [
+    2,
+    {
+      "replacements": {
+        "acc": false,
+        "arg": false,
+        "args": false,
+        "attrs": false,
+        "db": false,
+        "dev": false,
+        "dist": false,
+        "doc": false,
+        "docs": false,
+        "el": false,
+        "env": false,
+        "envs": false,
+        "err": false,
+        "ext": false,
+        "exts": false,
+        "fn": false,
+        "i": false,
+        "j": false,
+        "mod": false,
+        "num": false,
+        "obj": false,
+        "param": false,
+        "params": false,
+        "prev": false,
+        "prod": false,
+        "prop": false,
+        "props": false,
+        "ref": false,
+        "refs": false,
+        "src": false,
+        "str": false,
+        "util": false,
+        "utils": false,
+        "var": false,
+        "vars": false
+      },
+      "allowList": {
+        "e2e": true
+      }
+    }
   ],
   "unicorn/no-accessor-recursion": [
     2
