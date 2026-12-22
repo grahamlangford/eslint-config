@@ -1,23 +1,23 @@
 // Catches what the unit tests cannot: files missing from the tarball, misplaced
 // dependencies, type declarations that don't compile, and peer floors that no longer work.
 //
-// Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest> [pnpm|npm]
+// Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest|npm>
 //   floor:  every peer at the lowest version its range allows
 //   latest: every peer at the highest version its range allows
-//   npm:    latest only, with the overrides the README tells npm users to add
+//   npm:    as latest, but installed with npm and the overrides the README gives
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const [tarballArg, variant, packageManager = "pnpm"] = process.argv.slice(2);
-const lanes = ["floor pnpm", "latest pnpm", "latest npm"];
-if (!tarballArg || !lanes.includes(`${variant} ${packageManager}`)) {
-  console.error("Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest> [pnpm|npm] (npm: latest only)");
+const [tarballArg, variant] = process.argv.slice(2);
+if (!tarballArg || !["floor", "latest", "npm"].includes(variant)) {
+  console.error("Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest|npm>");
   process.exit(64);
 }
 
+const packageManager = variant === "npm" ? "npm" : "pnpm";
 const root = path.resolve(import.meta.dirname, "..");
 const tarball = path.resolve(tarballArg);
 const packageJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
@@ -52,13 +52,13 @@ const dependencies = { [packageJson.name]: `file:${tarball}` };
 Object.assign(dependencies, packageJson.peerDependencies);
 const manifest = { name: "consumer", private: true, type: "module", dependencies };
 if (packageManager === "npm") {
-  // Keep in step with the README's npm section.
-  const eslint = "$eslint";
-  manifest.overrides = {
-    "@shopify/eslint-plugin": { eslint },
-    "eslint-plugin-jsx-a11y": { eslint },
-    "eslint-plugin-react": { eslint },
-  };
+  // Read from the README, so this lane tests the instructions users follow.
+  const readme = readFileSync(path.join(root, "README.md"), "utf8");
+  const example = /### Installing with npm\n[\s\S]*?```json\n([\s\S]*?)```/.exec(readme);
+  if (!example) {
+    fail("no JSON example under the README's npm heading");
+  }
+  manifest.overrides = JSON.parse(example[1]).overrides;
 }
 writeFileSync(path.join(directory, "package.json"), JSON.stringify(manifest, null, 2));
 
@@ -75,7 +75,7 @@ writeFileSync(
   `${imports.join("\n")}\n\nexport default [\n${spread.join("\n")}\n];\n`,
 );
 
-console.log(`consumer-check (${variant}, ${packageManager}) in ${directory}`);
+console.log(`consumer-check (${variant}) in ${directory}`);
 for (const [name, range] of Object.entries(dependencies)) {
   console.log(`  ${name}@${range}`);
 }
@@ -141,7 +141,12 @@ export default defineConfig(${subpaths.map((_, i) => `p${i}`).join(", ")});
 );
 writeFileSync(
   path.join(directory, "tsconfig.typecheck.json"),
-  JSON.stringify({ extends: "./tsconfig.json", include: ["typecheck.ts"] }),
+  JSON.stringify({
+    extends: "./tsconfig.json",
+    // skipLibCheck would also skip errors inside this package's own declarations.
+    compilerOptions: { skipLibCheck: false },
+    include: ["typecheck.ts"],
+  }),
 );
 const typecheck = spawnSync(
   process.execPath,
@@ -154,4 +159,4 @@ if (typecheck.status !== 0) {
 
 // The scratch project is removed only on success; a failed run leaves it for debugging.
 rmSync(directory, { recursive: true, force: true });
-console.log(`consumer-check (${variant}, ${packageManager}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);
+console.log(`consumer-check (${variant}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);

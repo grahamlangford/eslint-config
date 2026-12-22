@@ -87,6 +87,12 @@ describe("presets on ESLint 10", () => {
     assertFires(await ruleIds("src/cycleA.ts"), ["import-x/no-cycle"]);
   });
 
+  it("base catches import cycles between .jsx files without the typescript preset", async () => {
+    const jsOnly = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: [...base, ...react] });
+    const [{ messages }] = await jsOnly.lintFiles(["src/CycleA.jsx"]);
+    assertFires(new Set(messages.map((m) => m.ruleId)), ["import-x/no-cycle"]);
+  });
+
   it("react knows browser globals", async () => {
     const [{ messages }] = await eslint.lintText("export const title = document.title;\n", {
       filePath: "src/Browser.jsx",

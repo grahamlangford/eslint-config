@@ -28,6 +28,8 @@ const base = [
       sonarjs,
       unicorn,
     },
+    // import-x skips imported files with other extensions; its default leaves out .jsx.
+    settings: { "import-x/extensions": [".js", ".jsx", ".mjs", ".cjs"] },
     rules: {
       eqeqeq: ["error", "always"],
       "preserve-caught-error": "error",
