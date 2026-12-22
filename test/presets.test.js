@@ -83,6 +83,25 @@ describe("presets on ESLint 10", () => {
     ]);
   });
 
+  it("typescript catches import cycles between TS files", async () => {
+    assertFires(await ruleIds("src/cycleA.ts"), ["import-x/no-cycle"]);
+  });
+
+  it("react knows browser globals", async () => {
+    const [{ messages }] = await eslint.lintText("export const title = document.title;\n", {
+      filePath: "src/Browser.jsx",
+    });
+    assert.deepEqual(messages, []);
+  });
+
+  it("scripts leaves non-JS config files unlinted", async () => {
+    // Compare booleans: diffing a whole resolved config hangs a failing run.
+    const isLinted = async (file) => (await eslint.calculateConfigForFile(file)) !== undefined;
+    assert.equal(await isLinted("app.config.json"), false);
+    assert.equal(await isLinted("tailwind.config.css"), false);
+    assert.equal(await isLinted("vite.config.ts"), true);
+  });
+
   it("react runs every React plugin", async () => {
     assertFires(await ruleIds("src/ReactBad.tsx"), [
       "react/forbid-elements",

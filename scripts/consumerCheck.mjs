@@ -1,18 +1,20 @@
 // Catches what the unit tests cannot: files missing from the tarball, misplaced
-// dependencies, and peer floors that no longer work.
+// dependencies, type declarations that don't compile, and peer floors that no longer work.
 //
-// Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest>
+// Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest> [pnpm|npm]
 //   floor:  every peer at the lowest version its range allows
 //   latest: every peer at the highest version its range allows
+//   npm:    latest only, with the overrides the README tells npm users to add
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const [tarballArg, variant] = process.argv.slice(2);
-if (!tarballArg || !["floor", "latest"].includes(variant)) {
-  console.error("Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest>");
+const [tarballArg, variant, packageManager = "pnpm"] = process.argv.slice(2);
+const lanes = ["floor pnpm", "latest pnpm", "latest npm"];
+if (!tarballArg || !lanes.includes(`${variant} ${packageManager}`)) {
+  console.error("Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest> [pnpm|npm] (npm: latest only)");
   process.exit(64);
 }
 
@@ -48,10 +50,17 @@ for (const entry of [...fixtureDirectories, "tsconfig.json"]) {
 
 const dependencies = { [packageJson.name]: `file:${tarball}` };
 Object.assign(dependencies, packageJson.peerDependencies);
-writeFileSync(
-  path.join(directory, "package.json"),
-  JSON.stringify({ name: "consumer", private: true, type: "module", dependencies }, null, 2),
-);
+const manifest = { name: "consumer", private: true, type: "module", dependencies };
+if (packageManager === "npm") {
+  // Keep in step with the README's npm section.
+  const eslint = "$eslint";
+  manifest.overrides = {
+    "@shopify/eslint-plugin": { eslint },
+    "eslint-plugin-jsx-a11y": { eslint },
+    "eslint-plugin-react": { eslint },
+  };
+}
+writeFileSync(path.join(directory, "package.json"), JSON.stringify(manifest, null, 2));
 
 // package.json lists the exports in the order the README says to apply the presets.
 const subpaths = Object.keys(packageJson.exports).filter((key) => key !== "./package.json");
@@ -66,7 +75,7 @@ writeFileSync(
   `${imports.join("\n")}\n\nexport default [\n${spread.join("\n")}\n];\n`,
 );
 
-console.log(`consumer-check (${variant}) in ${directory}`);
+console.log(`consumer-check (${variant}, ${packageManager}) in ${directory}`);
 for (const [name, range] of Object.entries(dependencies)) {
   console.log(`  ${name}@${range}`);
 }
@@ -75,12 +84,16 @@ if (variant === "floor") {
   // The lowest published version in each range; a range's own lower bound may never have been released.
   writeFileSync(path.join(directory, "pnpm-workspace.yaml"), "resolutionMode: lowest-direct\n");
 }
-const install = spawnSync("pnpm", ["install", "--no-frozen-lockfile", "--reporter=append-only"], {
+const installArguments = {
+  pnpm: ["install", "--no-frozen-lockfile", "--reporter=append-only"],
+  npm: ["install", "--no-audit", "--no-fund"],
+};
+const install = spawnSync(packageManager, installArguments[packageManager], {
   cwd: directory,
   encoding: "utf8",
 });
 if (install.status !== 0) {
-  fail(`pnpm install failed\n${install.stdout}\n${install.stderr}`);
+  fail(`${packageManager} install failed\n${install.stdout}\n${install.stderr}`);
 }
 
 // Not via the bin shim: its NODE_PATH reaches pnpm's hoisted store, which editors and the Node API don't get.
@@ -113,6 +126,32 @@ if (fatal.length > 0) {
   fail(`parse or load failures:\n${fatal.join("\n")}`);
 }
 
+// Written after the lint, which would reject a TS file outside the fixture's tsconfig.
+writeFileSync(
+  path.join(directory, "typecheck.ts"),
+  `import { defineConfig } from "eslint/config";
+${imports.join("\n")}
+import { playwrightFiles } from "${packageJson.name}/playwright";
+import { scriptFiles } from "${packageJson.name}/scripts";
+import { testFiles } from "${packageJson.name}/tests";
+
+export const files: string[] = [...playwrightFiles, ...scriptFiles, ...testFiles];
+export default defineConfig(${subpaths.map((_, i) => `p${i}`).join(", ")});
+`,
+);
+writeFileSync(
+  path.join(directory, "tsconfig.typecheck.json"),
+  JSON.stringify({ extends: "./tsconfig.json", include: ["typecheck.ts"] }),
+);
+const typecheck = spawnSync(
+  process.execPath,
+  [path.join(directory, "node_modules", "typescript", "bin", "tsc"), "--project", "tsconfig.typecheck.json"],
+  { cwd: directory, encoding: "utf8" },
+);
+if (typecheck.status !== 0) {
+  fail(`type declarations failed to compile\n${typecheck.stdout}\n${typecheck.stderr}`);
+}
+
 // The scratch project is removed only on success; a failed run leaves it for debugging.
 rmSync(directory, { recursive: true, force: true });
-console.log(`consumer-check (${variant}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);
+console.log(`consumer-check (${variant}, ${packageManager}): ${results.length} files linted through ${subpaths.length} subpaths, no load failures`);

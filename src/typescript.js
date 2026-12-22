@@ -66,7 +66,11 @@ const typescriptPreset = [
   },
   {
     name: "@grahamlangford/typescript/import-resolver",
-    settings: { "import-x/resolver-next": [createTypeScriptImportResolver()] },
+    settings: {
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
+      // import-x skips imported files with other extensions, so no-cycle would miss TS cycles.
+      "import-x/extensions": [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"],
+    },
   },
   {
     name: "@grahamlangford/typescript/rules",
