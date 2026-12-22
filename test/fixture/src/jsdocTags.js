@@ -14,3 +14,8 @@ export const greet = (name) => RegExp.escape(name);
 
 /** @type {Options} */
 export const options = { name: "x" };
+
+/** @returns {Generator<string>} */
+export function* names() {
+  yield "x";
+}

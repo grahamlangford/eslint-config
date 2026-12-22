@@ -40,6 +40,8 @@ const opinionated = [
       "jsdoc/require-param-description": "off",
       "jsdoc/require-property-description": "off",
       "jsdoc/require-returns-description": "off",
+      // A @returns {Generator} type already says it.
+      "jsdoc/require-yields": "off",
     },
   },
   {
