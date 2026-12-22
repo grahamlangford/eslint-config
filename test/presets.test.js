@@ -97,7 +97,7 @@ describe("presets on ESLint 10", () => {
 
   it("base catches import cycles without the typescript preset", async () => {
     const jsOnly = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: [...base, ...react] });
-    for (const file of ["src/cycleJsxA.jsx", "src/cycleMjsA.mjs"]) {
+    for (const file of ["src/cycleJsA.js", "src/cycleJsxA.jsx", "src/cycleMjsA.mjs"]) {
       const [{ messages }] = await jsOnly.lintFiles([file]);
       assertFires(new Set(messages.map((m) => m.ruleId)), ["import-x/no-cycle"]);
     }
@@ -117,9 +117,11 @@ describe("presets on ESLint 10", () => {
       { filePath: "src/Browser.jsx" },
     );
     assert.deepEqual(messages, []);
-    const { languageOptions } = await eslint.calculateConfigForFile("src/Browser.jsx");
-    const missing = Object.keys(globals.browser).filter((name) => !(name in languageOptions.globals));
-    assert.deepEqual(missing, []);
+    for (const file of ["src/Browser.jsx", "src/browser.js"]) {
+      const { languageOptions } = await eslint.calculateConfigForFile(file);
+      const missing = Object.keys(globals.browser).filter((name) => !(name in languageOptions.globals));
+      assert.deepEqual(missing, [], file);
+    }
   });
 
   it("scripts relaxes JS and TS config files and leaves others unlinted", async () => {
