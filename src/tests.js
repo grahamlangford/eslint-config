@@ -1,4 +1,4 @@
-import { devRelaxations } from "./devRelaxations.js";
+import { testRelaxations } from "./testRelaxations.js";
 
 /** Default globs for test files. Wrapping with `extends` only narrows them; map `files` to replace them. */
 export const testFiles = [
@@ -10,11 +10,11 @@ export const testFiles = [
 /** Runner-neutral loosening for test files. Pair it with a runner preset such as tests-vitest. */
 const tests = [
   {
-    ...devRelaxations,
+    ...testRelaxations,
     name: "@grahamlangford/tests/relaxations",
     files: testFiles,
     rules: {
-      ...devRelaxations.rules,
+      ...testRelaxations.rules,
       // Tests import deprecated APIs to test them, and their types are looser.
       "@typescript-eslint/no-deprecated": "off",
       "@typescript-eslint/no-unnecessary-condition": "off",

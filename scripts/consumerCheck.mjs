@@ -11,15 +11,15 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, w
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const [tarballArg, variant] = process.argv.slice(2);
-if (!tarballArg || !["floor", "latest", "npm"].includes(variant)) {
+const [tarballArgument, variant] = process.argv.slice(2);
+if (!tarballArgument || !["floor", "latest", "npm"].includes(variant)) {
   console.error("Usage: node scripts/consumerCheck.mjs <tarball> <floor|latest|npm>");
   process.exit(64);
 }
 
 const packageManager = variant === "npm" ? "npm" : "pnpm";
 const root = path.resolve(import.meta.dirname, "..");
-const tarball = path.resolve(tarballArg);
+const tarball = path.resolve(tarballArgument);
 const packageJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 
 function fail(message) {
@@ -34,7 +34,9 @@ const packed = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" })
   .map((entry) => entry.replace(/^package\//, ""));
 const alwaysPacked = new Set(["package.json", "README.md", "LICENSE"]);
 const unexpected = packed.filter(
-  (file) => !alwaysPacked.has(file) && !packageJson.files.some((entry) => file.startsWith(`${entry}/`)),
+  (file) =>
+    !alwaysPacked.has(file) &&
+    !packageJson.files.some((entry) => file === entry || file.startsWith(`${entry}/`)),
 );
 if (unexpected.length > 0) {
   fail(`unexpected files in tarball: ${unexpected.join(", ")}`);

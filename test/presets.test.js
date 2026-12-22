@@ -32,24 +32,20 @@ const allPresets = [
   ...node,
   ...security,
   ...opinionated,
+  ...scripts,
   ...tests,
   ...testsVitest,
   ...playwright,
-  ...scripts,
 ];
 
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: allPresets });
 
-// Separate from allPresets, which covers JS files without type-aware rules.
-const typedJs = new ESLint({
+// Every preset, with typescript-js where the README puts it.
+const afterOpinionated = allPresets.indexOf(opinionated.at(-1)) + 1;
+const allTyped = new ESLint({
   cwd,
   overrideConfigFile: true,
-  overrideConfig: [
-    ...base,
-    ...typescript,
-    ...typescriptJs,
-    { languageOptions: { parserOptions: { tsconfigRootDir: cwd } } },
-  ],
+  overrideConfig: allPresets.toSpliced(afterOpinionated, 0, ...typescriptJs),
 });
 
 const results = new Map();
@@ -109,15 +105,104 @@ describe("presets on ESLint 10", () => {
   });
 
   it("typescript-js runs the tuned type-aware rules on JS files", async () => {
-    const [{ messages }] = await typedJs.lintFiles(["src/typedBad.js"]);
+    const [{ messages }] = await allTyped.lintFiles(["src/typedBad.js"]);
     // The number in a template on line 4 is fine only under the tuned options.
     assert.deepEqual(messages.map((m) => [m.line, m.ruleId]), [
       [4, "@typescript-eslint/no-floating-promises"],
     ]);
+    for (const extension of ["js", "jsx", "mjs", "cjs"]) {
+      const { rules } = await allTyped.calculateConfigForFile(`src/typedBad.${extension}`);
+      assert.equal(rules["@typescript-eslint/no-floating-promises"][0], 2, extension);
+    }
   });
 
-  it("opinionated accepts type-only JSDoc and @extends in JS files", async () => {
-    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))], []);
+  it("TypeScript generators need no @yields tag", async () => {
+    const code = '/** Lists names. */\nexport function* names(): Generator<string> {\n  yield "x";\n}\n';
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/cycleTsB.ts" });
+    assert.deepEqual(messages, []);
+  });
+
+  it("TypeScript rejects @extends and @augments, which repeat the class syntax", async () => {
+    for (const tag of ["extends", "augments"]) {
+      const code = `/** @${tag} Map */\nexport class Registry extends Map {}\n`;
+      const [{ messages }] = await eslint.lintText(code, { filePath: "src/cycleTsB.ts" });
+      assert.deepEqual(messages.map((m) => m.ruleId), ["jsdoc/check-tag-names"], tag);
+    }
+  });
+
+  it("only test files relax the type-safety and raw-HTML rules", async () => {
+    const levels = async (file) => {
+      const { rules } = await allTyped.calculateConfigForFile(file);
+      return [
+        "@typescript-eslint/no-explicit-any",
+        "@typescript-eslint/no-non-null-assertion",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "no-unsanitized/method",
+        "no-unsanitized/property",
+      ].map((rule) => rules[rule][0]);
+    };
+    for (const file of ["scripts/build.js", "scripts/build.ts", "tool.config.js", "vite.config.ts", ".toolrc.mjs"]) {
+      assert.deepEqual(await levels(file), Array(9).fill(2), file);
+    }
+    for (const file of ["src/math.test.js", "src/math.test.ts", "scripts/build.test.ts", "src/login.e2e.ts"]) {
+      assert.deepEqual(await levels(file), Array(9).fill(0), file);
+    }
+    const { rules } = await allTyped.calculateConfigForFile("scripts/build.ts");
+    assert.equal(rules["no-console"][0], 0);
+  });
+
+  it("JS needs JSDoc descriptions unless TypeScript checks it", async () => {
+    assert.deepEqual([...(await ruleIds("src/jsdocTags.js"))].toSorted(), [
+      "jsdoc/require-param-description",
+      "jsdoc/require-property-description",
+      "jsdoc/require-returns-description",
+      "jsdoc/require-yields",
+    ]);
+    const [{ messages }] = await allTyped.lintFiles(["src/jsdocTags.js"]);
+    assert.deepEqual(messages, []);
+  });
+
+  it("base accepts RegExp.escape", async () => {
+    const [{ messages }] = await eslint.lintText('export const dot = RegExp.escape(".");\n', {
+      filePath: "src/escape.js",
+    });
+    assert.deepEqual(messages, []);
+  });
+
+  it("opinionated bans unclear short names but allows standard terms", async () => {
+    const banned = "e ev evt acc arg doc err ext exts mod num obj prev str vars".split(" ");
+    for (const name of banned) {
+      const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
+        filePath: "src/handler.js",
+      });
+      assert.deepEqual(messages.map((m) => m.ruleId), ["unicorn/name-replacements"], name);
+    }
+    for (const name of ["args", "props", "params", "ref", "env", "src", "db", "fn", "i", "j"]) {
+      const [{ messages }] = await eslint.lintText(`export const f = (${name}) => ${name};\n`, {
+        filePath: "src/handler.js",
+      });
+      assert.deepEqual(messages, [], name);
+    }
+  });
+
+  it("opinionated bans reassigning a parameter, not changing its properties", async () => {
+    const code = "export const f = (node) => {\n  node.a = 1;\n  node = null;\n  return node;\n};\n";
+    const [{ messages }] = await eslint.lintText(code, { filePath: "src/reassign.js" });
+    assert.deepEqual(messages.filter((m) => m.ruleId === "no-param-reassign").map((m) => m.line), [3]);
+  });
+
+  it("typescript-js keeps security's eval ban", async () => {
+    const { rules } = await allTyped.calculateConfigForFile("src/typedBad.js");
+    assert.equal(rules["no-implied-eval"][0], 2);
+  });
+
+  it("typescript-js is a public subpath", async () => {
+    const { default: published } = await import("@grahamlangford/eslint-config/typescript-js");
+    assert.equal(published, typescriptJs);
   });
 
   it("opinionated leaves side-effect and type-only imports alone", async () => {
@@ -127,16 +212,29 @@ describe("presets on ESLint 10", () => {
   });
 
   it("opinionated checks filenames, except where a tool or package sets them", async () => {
-    const filenameCase = async (file) => {
+    const filenameRules = async (file) => {
       const [result] = await eslint.lintText("export {};\n", { filePath: file });
-      return result.messages.some((m) => m.ruleId === "unicorn/filename-case");
+      return result.messages.map((m) => m.ruleId);
     };
-    assert.equal(await filenameCase("src/two-words.js"), true);
-    for (const file of ["scripts/build-site.js", "astro-paper.config.js", ".html-validate.mjs"]) {
-      assert.equal(await filenameCase(file), false, file);
+    assert.deepEqual(await filenameRules("src/two-words.js"), ["unicorn/filename-case"]);
+    assert.deepEqual(await filenameRules("src/tmp.js"), ["unicorn/name-replacements"]);
+    for (const file of [
+      "packages/two-words/index.js",
+      "scripts/build-site.js",
+      "scripts/two_words/build.js",
+      "astro-paper.config.js",
+      "vite.lib.config.js",
+      ".html-validate.mjs",
+    ]) {
+      assert.deepEqual(await filenameRules(file), [], file);
     }
-    const { rules } = await eslint.calculateConfigForFile("types/eslint-plugins.d.ts");
-    assert.equal(rules["unicorn/filename-case"][0], 0);
+    const [config] = await eslint.lintText("export const f = (env) => env;\n", { filePath: "tool.config.js" });
+    assert.deepEqual(config.messages, []);
+    for (const extension of ["ts", "mts", "cts"]) {
+      const { rules } = await eslint.calculateConfigForFile(`types/tmp-dir.d.${extension}`);
+      assert.equal(rules["unicorn/filename-case"][0], 0, extension);
+      assert.equal(rules["unicorn/name-replacements"][1].checkFilenames, false, extension);
+    }
   });
 
   it("typescript allows a closure to use a later variable, but not the same scope", async () => {
@@ -184,6 +282,8 @@ describe("presets on ESLint 10", () => {
       const { rules } = await eslint.calculateConfigForFile(`.toolrc.${extension}`);
       assert.equal(rules["no-console"][0], 0, extension);
     }
+    const nested = await eslint.calculateConfigForFile("packages/app/.toolrc.mjs");
+    assert.equal(nested.rules["no-console"][0], 0);
     // Compare booleans: diffing a whole resolved config hangs a failing run.
     const isLinted = async (file) => (await eslint.calculateConfigForFile(file)) !== undefined;
     assert.equal(await isLinted("app.config.json"), false);
@@ -276,7 +376,7 @@ describe("resolved rules", () => {
   };
   for (const [kind, file] of Object.entries(files)) {
     it(`for a ${kind} file`, async (t) => {
-      const { rules } = await (kind === "typedJs" ? typedJs : eslint).calculateConfigForFile(file);
+      const { rules } = await (kind === "typedJs" ? allTyped : eslint).calculateConfigForFile(file);
       const active = Object.fromEntries(
         Object.entries(rules)
           .filter(([, setting]) => (Array.isArray(setting) ? setting[0] : setting) !== 0)

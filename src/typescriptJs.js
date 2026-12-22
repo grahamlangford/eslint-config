@@ -4,8 +4,8 @@ import { jsFiles } from "./globs.js";
 import { typescriptRules } from "./typescriptRules.js";
 
 /**
- * Type-aware rules for JavaScript that TypeScript checks through JSDoc. Use after
- * typescript, which turns them off for JS. The tsconfig must include every linted JS file.
+ * Type-aware rules for JavaScript that TypeScript checks; the tsconfig must include every
+ * linted JS file. Use after opinionated, whose rules for untyped JS it relaxes.
  */
 const typescriptJs = [
   {
@@ -23,6 +23,14 @@ const typescriptJs = [
           .map((config) => config.rules),
       ),
       ...typescriptRules,
+      // typescript-eslint turns off the core rule, but its replacement misses self.setTimeout.
+      "no-implied-eval": "error",
+
+      // In type-checked JS, a tag often exists only to give the type.
+      "jsdoc/require-param-description": "off",
+      "jsdoc/require-property-description": "off",
+      "jsdoc/require-returns-description": "off",
+      "jsdoc/require-yields": "off",
     },
   },
 ];
