@@ -12,5 +12,6 @@ First release, for ESLint 10 flat config.
 - `/react`, `/astro` and `/node`: rules for each framework or runtime
 - `/security`: security rules
 - `/opinionated`: naming, JSDoc and style rules
-- `/scripts`, `/tests`, `/tests-vitest` and `/playwright`: rules for those files, with some of the others relaxed
+- `/scripts` and `/tests`: some rules relaxed for those files
+- `/tests-vitest` and `/playwright`: rules for each test runner
 - Type declarations for every preset
