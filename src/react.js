@@ -1,9 +1,9 @@
 import { fixupConfigRules } from "@eslint/compat";
-import shopify from "@shopify/eslint-plugin";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactPlugin from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import noEffect from "eslint-plugin-react-you-might-not-need-an-effect";
+import globals from "globals";
 
 import { jsFiles, tsFiles } from "./globs.js";
 
@@ -12,7 +12,7 @@ const scope = (config, name) => ({ ...config, name, files });
 // eslint-plugin-react 7.37.5 still calls context methods ESLint 10 removed.
 const fixReact = (config) => fixupConfigRules(config)[0];
 
-/** React, hooks, effects and accessibility, plus React's raw-HTML ban and React taste rules. */
+/** React, hooks, effects and accessibility, browser globals, React's raw-HTML ban and React taste rules. */
 const reactPreset = [
   scope(fixReact(reactPlugin.configs.flat.recommended), "@grahamlangford/react/react-recommended"),
   scope(fixReact(reactPlugin.configs.flat["jsx-runtime"]), "@grahamlangford/react/jsx-runtime"),
@@ -22,7 +22,7 @@ const reactPreset = [
   {
     name: "@grahamlangford/react/rules",
     files,
-    plugins: { "@shopify": shopify },
+    languageOptions: { globals: globals.browser },
     settings: { react: { version: "detect" } },
     rules: {
       "react/prop-types": "off",
@@ -54,7 +54,6 @@ const reactPreset = [
         },
       ],
       "react/jsx-max-depth": ["error", { max: 5 }],
-      "@shopify/react-hooks-strict-return": "error",
     },
   },
 ];

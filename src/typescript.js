@@ -2,57 +2,7 @@ import { createTypeScriptImportResolver } from "eslint-import-resolver-typescrip
 import tseslint from "typescript-eslint";
 
 import { jsFiles, tsFiles } from "./globs.js";
-
-/** Tuned typescript-eslint options, shared with the astro preset for component frontmatter. */
-export const typescriptRules = {
-  "@typescript-eslint/restrict-template-expressions": [
-    "error",
-    {
-      allowAny: false,
-      allowBoolean: false,
-      allowNever: false,
-      allowNullish: false,
-      allowNumber: true,
-      allowRegExp: false,
-    },
-  ],
-  "@typescript-eslint/switch-exhaustiveness-check": [
-    "error",
-    {
-      considerDefaultExhaustiveForUnions: true,
-      allowDefaultCaseForExhaustiveSwitch: true,
-      requireDefaultForNonUnion: true,
-    },
-  ],
-  "@typescript-eslint/no-explicit-any": [
-    "error",
-    { fixToUnknown: true, ignoreRestArgs: true },
-  ],
-  // node:test tracks top-level test()/describe() calls, so their promises need no await.
-  "@typescript-eslint/no-floating-promises": [
-    "error",
-    {
-      allowForKnownSafeCalls: [
-        { from: "package", package: "node:test", name: ["test", "describe", "it"] },
-      ],
-    },
-  ],
-  // Taste, but it needs the typescript-eslint plugin, so it lives here.
-  "@typescript-eslint/no-use-before-define": [
-    "error",
-    { functions: false, ignoreTypeReferences: false },
-  ],
-  // Fix the code instead of disabling these.
-  "@eslint-community/eslint-comments/no-restricted-disable": [
-    "error",
-    "@typescript-eslint/no-explicit-any",
-    "@typescript-eslint/no-floating-promises",
-    "@typescript-eslint/no-misused-promises",
-    "@typescript-eslint/no-unsafe-*",
-    "@typescript-eslint/switch-exhaustiveness-check",
-    "@eslint-community/eslint-comments/no-restricted-disable",
-  ],
-};
+import { typescriptRules } from "./typescriptRules.js";
 
 /**
  * typescript-eslint's strictTypeChecked with tuned options. The project adds
@@ -66,7 +16,11 @@ const typescriptPreset = [
   },
   {
     name: "@grahamlangford/typescript/import-resolver",
-    settings: { "import-x/resolver-next": [createTypeScriptImportResolver()] },
+    settings: {
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
+      // Widens base's list, so no-cycle follows TS files too.
+      "import-x/extensions": [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"],
+    },
   },
   {
     name: "@grahamlangford/typescript/rules",

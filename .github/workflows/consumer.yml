@@ -18,7 +18,7 @@ concurrency:
 jobs:
   consumer:
     # Installs the packed tarball into a scratch project; see scripts/consumerCheck.mjs.
-    name: Consumer (${{ matrix.peers }} peers)
+    name: Consumer (${{ matrix.label }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -27,9 +27,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - peers: floor
+          # main's ruleset requires the floor and latest job names, so keep those labels.
+          - variant: floor
+            label: floor peers
             node-version: 22.22.3 # the lowest Node every preset supports
-          - peers: latest
+          - variant: latest
+            label: latest peers
+            node-version: 24
+          - variant: npm
+            label: npm
             node-version: 24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,6 +45,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: pnpm pack --pack-destination "$RUNNER_TEMP"
-      - run: node scripts/consumerCheck.mjs "$RUNNER_TEMP"/*.tgz "$PEERS"
+      - run: node scripts/consumerCheck.mjs "$RUNNER_TEMP"/*.tgz "$VARIANT"
         env:
-          PEERS: ${{ matrix.peers }}
+          VARIANT: ${{ matrix.variant }}

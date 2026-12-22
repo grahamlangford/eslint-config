@@ -1,7 +1,8 @@
 import { devRelaxations } from "./devRelaxations.js";
+import { configFiles } from "./globs.js";
 
 /** Default globs for scripts and tool config files. Re-scope as for `testFiles`. */
-export const scriptFiles = ["scripts/**", "**/*.config.*"];
+export const scriptFiles = ["scripts/**", ...configFiles];
 
 const scripts = [
   {

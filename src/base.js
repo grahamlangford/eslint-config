@@ -1,7 +1,6 @@
 import js from "@eslint/js";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
-import importX from "eslint-plugin-import-x";
-import noUseExtendNative from "eslint-plugin-no-use-extend-native";
+import importX, { createNodeResolver } from "eslint-plugin-import-x";
 import promise from "eslint-plugin-promise";
 import regexp from "eslint-plugin-regexp";
 import sonarjs from "eslint-plugin-sonarjs";
@@ -23,10 +22,16 @@ const base = [
     name: "@grahamlangford/base/rules",
     plugins: {
       "import-x": importX,
-      "no-use-extend-native": noUseExtendNative,
       promise,
       sonarjs,
       unicorn,
+    },
+    // import-x's defaults leave out .jsx, both for files to follow and for extensionless imports.
+    settings: {
+      "import-x/extensions": [".js", ".jsx", ".mjs", ".cjs"],
+      "import-x/resolver-next": [
+        createNodeResolver({ extensions: [".js", ".jsx", ".mjs", ".cjs", ".json", ".node"] }),
+      ],
     },
     rules: {
       eqeqeq: ["error", "always"],
@@ -38,8 +43,6 @@ const base = [
         "error",
         { ignore: ["eslint-enable"] },
       ],
-
-      "no-use-extend-native/no-use-extend-native": "error",
 
       "promise/param-names": "error",
       "promise/no-return-wrap": ["error", { allowReject: true }],

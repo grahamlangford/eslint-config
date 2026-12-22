@@ -220,6 +220,7 @@ exports[`resolved rules > for a astro file 1`] = `
     2,
     {
       "functions": false,
+      "variables": false,
       "ignoreTypeReferences": false
     }
   ],
@@ -490,30 +491,11 @@ exports[`resolved rules > for a astro file 1`] = `
   "import-x/no-anonymous-default-export": [
     2
   ],
-  "import-x/no-cycle": [
-    2,
-    {
-      "ignoreExternal": true,
-      "allowUnsafeDynamicCyclicDependency": false,
-      "includeTypes": false
-    }
-  ],
   "import-x/no-extraneous-dependencies": [
     2
   ],
   "import-x/no-self-import": [
     2
-  ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
   ],
   "import-x/no-useless-path-segments": [
     2
@@ -896,9 +878,6 @@ exports[`resolved rules > for a astro file 1`] = `
   "no-unused-private-class-members": [
     2
   ],
-  "no-use-extend-native/no-use-extend-native": [
-    2
-  ],
   "no-useless-assignment": [
     2
   ],
@@ -1195,10 +1174,13 @@ exports[`resolved rules > for a astro file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -1220,6 +1202,7 @@ exports[`resolved rules > for a astro file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -1301,9 +1284,6 @@ exports[`resolved rules > for a js file 1`] = `
         "eslint-enable"
       ]
     }
-  ],
-  "@shopify/react-hooks-strict-return": [
-    2
   ],
   "@typescript-eslint/ban-ts-comment": [
     2,
@@ -1597,17 +1577,6 @@ exports[`resolved rules > for a js file 1`] = `
   "import-x/no-self-import": [
     2
   ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
-  ],
   "import-x/no-useless-path-segments": [
     2
   ],
@@ -1672,9 +1641,6 @@ exports[`resolved rules > for a js file 1`] = `
   "jsdoc/require-next-type": [
     2
   ],
-  "jsdoc/require-param-description": [
-    2
-  ],
   "jsdoc/require-param-name": [
     2
   ],
@@ -1694,9 +1660,6 @@ exports[`resolved rules > for a js file 1`] = `
     2
   ],
   "jsdoc/require-returns-check": [
-    2
-  ],
-  "jsdoc/require-returns-description": [
     2
   ],
   "jsdoc/require-returns-type": [
@@ -2120,9 +2083,6 @@ exports[`resolved rules > for a js file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -2589,10 +2549,13 @@ exports[`resolved rules > for a js file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -2614,6 +2577,7 @@ exports[`resolved rules > for a js file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -2704,9 +2668,6 @@ exports[`resolved rules > for a playwright file 1`] = `
         "eslint-enable"
       ]
     }
-  ],
-  "@shopify/react-hooks-strict-return": [
-    2
   ],
   "@typescript-eslint/await-thenable": [
     2
@@ -2868,6 +2829,7 @@ exports[`resolved rules > for a playwright file 1`] = `
     2,
     {
       "functions": false,
+      "variables": false,
       "ignoreTypeReferences": false
     }
   ],
@@ -3142,17 +3104,6 @@ exports[`resolved rules > for a playwright file 1`] = `
   ],
   "import-x/no-self-import": [
     2
-  ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
   ],
   "import-x/no-useless-path-segments": [
     2
@@ -3579,9 +3530,6 @@ exports[`resolved rules > for a playwright file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -4194,10 +4142,13 @@ exports[`resolved rules > for a playwright file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -4219,6 +4170,7 @@ exports[`resolved rules > for a playwright file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -4300,9 +4252,6 @@ exports[`resolved rules > for a script file 1`] = `
         "eslint-enable"
       ]
     }
-  ],
-  "@shopify/react-hooks-strict-return": [
-    2
   ],
   "@typescript-eslint/ban-ts-comment": [
     2,
@@ -4587,17 +4536,6 @@ exports[`resolved rules > for a script file 1`] = `
   "import-x/no-self-import": [
     2
   ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
-  ],
   "import-x/no-useless-path-segments": [
     2
   ],
@@ -4662,9 +4600,6 @@ exports[`resolved rules > for a script file 1`] = `
   "jsdoc/require-next-type": [
     2
   ],
-  "jsdoc/require-param-description": [
-    2
-  ],
   "jsdoc/require-param-name": [
     2
   ],
@@ -4684,9 +4619,6 @@ exports[`resolved rules > for a script file 1`] = `
     2
   ],
   "jsdoc/require-returns-check": [
-    2
-  ],
-  "jsdoc/require-returns-description": [
     2
   ],
   "jsdoc/require-returns-type": [
@@ -5100,9 +5032,6 @@ exports[`resolved rules > for a script file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -5549,7 +5478,8 @@ exports[`resolved rules > for a script file 1`] = `
     {
       "cases": {
         "camelCase": true,
-        "pascalCase": true
+        "pascalCase": true,
+        "kebabCase": true
       }
     }
   ],
@@ -5560,10 +5490,13 @@ exports[`resolved rules > for a script file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -5585,6 +5518,7 @@ exports[`resolved rules > for a script file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -5676,9 +5610,6 @@ exports[`resolved rules > for a ts file 1`] = `
       ]
     }
   ],
-  "@shopify/react-hooks-strict-return": [
-    2
-  ],
   "@typescript-eslint/await-thenable": [
     2
   ],
@@ -5864,6 +5795,7 @@ exports[`resolved rules > for a ts file 1`] = `
     2,
     {
       "functions": false,
+      "variables": false,
       "ignoreTypeReferences": false
     }
   ],
@@ -6138,17 +6070,6 @@ exports[`resolved rules > for a ts file 1`] = `
   ],
   "import-x/no-self-import": [
     2
-  ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
   ],
   "import-x/no-useless-path-segments": [
     2
@@ -6602,9 +6523,6 @@ exports[`resolved rules > for a ts file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -7084,10 +7002,13 @@ exports[`resolved rules > for a ts file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -7109,6 +7030,7 @@ exports[`resolved rules > for a ts file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -7200,9 +7122,6 @@ exports[`resolved rules > for a tsx file 1`] = `
       ]
     }
   ],
-  "@shopify/react-hooks-strict-return": [
-    2
-  ],
   "@typescript-eslint/await-thenable": [
     2
   ],
@@ -7388,6 +7307,7 @@ exports[`resolved rules > for a tsx file 1`] = `
     2,
     {
       "functions": false,
+      "variables": false,
       "ignoreTypeReferences": false
     }
   ],
@@ -7662,17 +7582,6 @@ exports[`resolved rules > for a tsx file 1`] = `
   ],
   "import-x/no-self-import": [
     2
-  ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
   ],
   "import-x/no-useless-path-segments": [
     2
@@ -8126,9 +8035,6 @@ exports[`resolved rules > for a tsx file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -8608,10 +8514,13 @@ exports[`resolved rules > for a tsx file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -8633,6 +8542,7 @@ exports[`resolved rules > for a tsx file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,
@@ -8643,6 +8553,846 @@ exports[`resolved rules > for a tsx file 1`] = `
         "e2e": true
       }
     }
+  ],
+  "unicorn/no-accessor-recursion": [
+    2
+  ],
+  "unicorn/no-await-in-promise-methods": [
+    2
+  ],
+  "unicorn/no-instanceof-builtins": [
+    2,
+    {
+      "useErrorIsError": false,
+      "strategy": "loose",
+      "include": [],
+      "exclude": []
+    }
+  ],
+  "unicorn/no-invalid-fetch-options": [
+    2
+  ],
+  "unicorn/no-invalid-remove-event-listener": [
+    2
+  ],
+  "unicorn/no-negation-in-equality-check": [
+    2
+  ],
+  "unicorn/no-new-array": [
+    2
+  ],
+  "unicorn/no-thenable": [
+    2
+  ],
+  "use-isnan": [
+    2,
+    {
+      "enforceForIndexOf": false,
+      "enforceForSwitchCase": true
+    }
+  ],
+  "valid-typeof": [
+    2,
+    {
+      "requireStringLiterals": false
+    }
+  ]
+}
+`;
+
+exports[`resolved rules > for a typedJs file 1`] = `
+{
+  "@eslint-community/eslint-comments/disable-enable-pair": [
+    2
+  ],
+  "@eslint-community/eslint-comments/no-aggregating-enable": [
+    2
+  ],
+  "@eslint-community/eslint-comments/no-duplicate-disable": [
+    2
+  ],
+  "@eslint-community/eslint-comments/no-restricted-disable": [
+    2,
+    "@typescript-eslint/no-explicit-any",
+    "@typescript-eslint/no-floating-promises",
+    "@typescript-eslint/no-misused-promises",
+    "@typescript-eslint/no-unsafe-*",
+    "@typescript-eslint/switch-exhaustiveness-check",
+    "@eslint-community/eslint-comments/no-restricted-disable"
+  ],
+  "@eslint-community/eslint-comments/no-unlimited-disable": [
+    2
+  ],
+  "@eslint-community/eslint-comments/no-unused-enable": [
+    2
+  ],
+  "@eslint-community/eslint-comments/require-description": [
+    2,
+    {
+      "ignore": [
+        "eslint-enable"
+      ]
+    }
+  ],
+  "@typescript-eslint/await-thenable": [
+    2
+  ],
+  "@typescript-eslint/ban-ts-comment": [
+    2,
+    {
+      "minimumDescriptionLength": 10
+    }
+  ],
+  "@typescript-eslint/no-array-constructor": [
+    2
+  ],
+  "@typescript-eslint/no-array-delete": [
+    2
+  ],
+  "@typescript-eslint/no-base-to-string": [
+    2
+  ],
+  "@typescript-eslint/no-confusing-void-expression": [
+    2
+  ],
+  "@typescript-eslint/no-deprecated": [
+    2
+  ],
+  "@typescript-eslint/no-duplicate-enum-values": [
+    2
+  ],
+  "@typescript-eslint/no-duplicate-type-constituents": [
+    2
+  ],
+  "@typescript-eslint/no-dynamic-delete": [
+    2
+  ],
+  "@typescript-eslint/no-empty-object-type": [
+    2
+  ],
+  "@typescript-eslint/no-explicit-any": [
+    2,
+    {
+      "fixToUnknown": true,
+      "ignoreRestArgs": true
+    }
+  ],
+  "@typescript-eslint/no-extra-non-null-assertion": [
+    2
+  ],
+  "@typescript-eslint/no-extraneous-class": [
+    2
+  ],
+  "@typescript-eslint/no-floating-promises": [
+    2,
+    {
+      "allowForKnownSafeCalls": [
+        {
+          "from": "package",
+          "package": "node:test",
+          "name": [
+            "test",
+            "describe",
+            "it"
+          ]
+        }
+      ]
+    }
+  ],
+  "@typescript-eslint/no-for-in-array": [
+    2
+  ],
+  "@typescript-eslint/no-generated-empty-object-type": [
+    2
+  ],
+  "@typescript-eslint/no-implied-eval": [
+    2
+  ],
+  "@typescript-eslint/no-invalid-void-type": [
+    2
+  ],
+  "@typescript-eslint/no-meaningless-void-operator": [
+    2
+  ],
+  "@typescript-eslint/no-misused-new": [
+    2
+  ],
+  "@typescript-eslint/no-misused-promises": [
+    2
+  ],
+  "@typescript-eslint/no-misused-spread": [
+    2
+  ],
+  "@typescript-eslint/no-mixed-enums": [
+    2
+  ],
+  "@typescript-eslint/no-namespace": [
+    2
+  ],
+  "@typescript-eslint/no-non-null-asserted-nullish-coalescing": [
+    2
+  ],
+  "@typescript-eslint/no-non-null-asserted-optional-chain": [
+    2
+  ],
+  "@typescript-eslint/no-non-null-assertion": [
+    2
+  ],
+  "@typescript-eslint/no-redundant-type-constituents": [
+    2
+  ],
+  "@typescript-eslint/no-require-imports": [
+    2
+  ],
+  "@typescript-eslint/no-this-alias": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-boolean-literal-compare": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-condition": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-template-expression": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-type-arguments": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-type-assertion": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-type-constraint": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-type-conversion": [
+    2
+  ],
+  "@typescript-eslint/no-unnecessary-type-parameters": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-argument": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-assignment": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-call": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-class-instance-assignment": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-declaration-merging": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-enum-assignment": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-enum-comparison": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-function-type": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-member-access": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-return": [
+    2
+  ],
+  "@typescript-eslint/no-unsafe-unary-minus": [
+    2
+  ],
+  "@typescript-eslint/no-unused-expressions": [
+    2,
+    {
+      "allowShortCircuit": false,
+      "allowTaggedTemplates": false,
+      "allowTernary": false
+    }
+  ],
+  "@typescript-eslint/no-unused-vars": [
+    2
+  ],
+  "@typescript-eslint/no-use-before-define": [
+    2,
+    {
+      "functions": false,
+      "variables": false,
+      "ignoreTypeReferences": false
+    }
+  ],
+  "@typescript-eslint/no-useless-constructor": [
+    2
+  ],
+  "@typescript-eslint/no-useless-default-assignment": [
+    2
+  ],
+  "@typescript-eslint/no-wrapper-object-types": [
+    2
+  ],
+  "@typescript-eslint/only-throw-error": [
+    2
+  ],
+  "@typescript-eslint/prefer-as-const": [
+    2
+  ],
+  "@typescript-eslint/prefer-literal-enum-member": [
+    2
+  ],
+  "@typescript-eslint/prefer-namespace-keyword": [
+    2
+  ],
+  "@typescript-eslint/prefer-promise-reject-errors": [
+    2
+  ],
+  "@typescript-eslint/prefer-reduce-type-parameter": [
+    2
+  ],
+  "@typescript-eslint/prefer-return-this-type": [
+    2
+  ],
+  "@typescript-eslint/related-getter-setter-pairs": [
+    2
+  ],
+  "@typescript-eslint/require-await": [
+    2
+  ],
+  "@typescript-eslint/restrict-plus-operands": [
+    2,
+    {
+      "allowAny": false,
+      "allowBoolean": false,
+      "allowNullish": false,
+      "allowNumberAndString": false,
+      "allowRegExp": false
+    }
+  ],
+  "@typescript-eslint/restrict-template-expressions": [
+    2,
+    {
+      "allowAny": false,
+      "allowBoolean": false,
+      "allowNever": false,
+      "allowNullish": false,
+      "allowNumber": true,
+      "allowRegExp": false
+    }
+  ],
+  "@typescript-eslint/return-await": [
+    2,
+    "error-handling-correctness-only"
+  ],
+  "@typescript-eslint/switch-exhaustiveness-check": [
+    2,
+    {
+      "considerDefaultExhaustiveForUnions": true,
+      "allowDefaultCaseForExhaustiveSwitch": true,
+      "requireDefaultForNonUnion": true
+    }
+  ],
+  "@typescript-eslint/triple-slash-reference": [
+    2
+  ],
+  "@typescript-eslint/unbound-method": [
+    2
+  ],
+  "@typescript-eslint/unified-signatures": [
+    2
+  ],
+  "@typescript-eslint/use-unknown-in-catch-callback-variable": [
+    2
+  ],
+  "constructor-super": [
+    2
+  ],
+  "eqeqeq": [
+    2,
+    "always"
+  ],
+  "for-direction": [
+    2
+  ],
+  "getter-return": [
+    2,
+    {
+      "allowImplicit": false
+    }
+  ],
+  "import-x/first": [
+    2
+  ],
+  "import-x/no-absolute-path": [
+    2
+  ],
+  "import-x/no-amd": [
+    2
+  ],
+  "import-x/no-cycle": [
+    2,
+    {
+      "ignoreExternal": true,
+      "allowUnsafeDynamicCyclicDependency": false,
+      "includeTypes": false
+    }
+  ],
+  "import-x/no-extraneous-dependencies": [
+    2
+  ],
+  "import-x/no-self-import": [
+    2
+  ],
+  "import-x/no-useless-path-segments": [
+    2
+  ],
+  "no-async-promise-executor": [
+    2
+  ],
+  "no-case-declarations": [
+    2
+  ],
+  "no-class-assign": [
+    2
+  ],
+  "no-compare-neg-zero": [
+    2
+  ],
+  "no-cond-assign": [
+    2,
+    "except-parens"
+  ],
+  "no-console": [
+    2,
+    {}
+  ],
+  "no-const-assign": [
+    2
+  ],
+  "no-constant-binary-expression": [
+    2,
+    {
+      "checkRelationalComparisons": false
+    }
+  ],
+  "no-constant-condition": [
+    2,
+    {
+      "checkLoops": "allExceptWhileTrue"
+    }
+  ],
+  "no-control-regex": [
+    2
+  ],
+  "no-debugger": [
+    2
+  ],
+  "no-delete-var": [
+    2
+  ],
+  "no-dupe-args": [
+    2
+  ],
+  "no-dupe-class-members": [
+    2
+  ],
+  "no-dupe-else-if": [
+    2
+  ],
+  "no-dupe-keys": [
+    2
+  ],
+  "no-duplicate-case": [
+    2
+  ],
+  "no-duplicate-imports": [
+    2,
+    {
+      "includeExports": false,
+      "allowSeparateTypeImports": true
+    }
+  ],
+  "no-empty": [
+    2,
+    {
+      "allowEmptyCatch": false
+    }
+  ],
+  "no-empty-pattern": [
+    2,
+    {
+      "allowObjectPatternsAsParameters": false
+    }
+  ],
+  "no-empty-static-block": [
+    2
+  ],
+  "no-ex-assign": [
+    2
+  ],
+  "no-extra-boolean-cast": [
+    2,
+    {}
+  ],
+  "no-fallthrough": [
+    2,
+    {
+      "allowEmptyCase": false,
+      "reportUnusedFallthroughComment": false
+    }
+  ],
+  "no-func-assign": [
+    2
+  ],
+  "no-global-assign": [
+    2,
+    {
+      "exceptions": []
+    }
+  ],
+  "no-import-assign": [
+    2
+  ],
+  "no-irregular-whitespace": [
+    2,
+    {
+      "skipComments": false,
+      "skipJSXText": false,
+      "skipRegExps": false,
+      "skipStrings": true,
+      "skipTemplates": false
+    }
+  ],
+  "no-loss-of-precision": [
+    2
+  ],
+  "no-misleading-character-class": [
+    2,
+    {
+      "allowEscape": false
+    }
+  ],
+  "no-new-native-nonconstructor": [
+    2
+  ],
+  "no-nonoctal-decimal-escape": [
+    2
+  ],
+  "no-obj-calls": [
+    2
+  ],
+  "no-octal": [
+    2
+  ],
+  "no-prototype-builtins": [
+    2
+  ],
+  "no-redeclare": [
+    2,
+    {
+      "builtinGlobals": true
+    }
+  ],
+  "no-regex-spaces": [
+    2
+  ],
+  "no-self-assign": [
+    2,
+    {
+      "props": true
+    }
+  ],
+  "no-setter-return": [
+    2
+  ],
+  "no-shadow-restricted-names": [
+    2,
+    {
+      "reportGlobalThis": true
+    }
+  ],
+  "no-sparse-arrays": [
+    2
+  ],
+  "no-this-before-super": [
+    2
+  ],
+  "no-unassigned-vars": [
+    2
+  ],
+  "no-undef": [
+    2,
+    {
+      "typeof": false
+    }
+  ],
+  "no-unexpected-multiline": [
+    2
+  ],
+  "no-unreachable": [
+    2
+  ],
+  "no-unsafe-finally": [
+    2
+  ],
+  "no-unsafe-negation": [
+    2,
+    {
+      "enforceForOrderingRelations": false
+    }
+  ],
+  "no-unsafe-optional-chaining": [
+    2,
+    {
+      "disallowArithmeticOperators": false
+    }
+  ],
+  "no-unused-labels": [
+    2
+  ],
+  "no-unused-private-class-members": [
+    2
+  ],
+  "no-useless-assignment": [
+    2
+  ],
+  "no-useless-catch": [
+    2
+  ],
+  "no-useless-escape": [
+    2,
+    {
+      "allowRegexCharacters": []
+    }
+  ],
+  "no-with": [
+    2
+  ],
+  "prefer-regex-literals": [
+    2,
+    {
+      "disallowRedundantWrapping": false
+    }
+  ],
+  "preserve-caught-error": [
+    2,
+    {
+      "requireCatchParameter": false,
+      "errorClassNames": []
+    }
+  ],
+  "promise/no-new-statics": [
+    2
+  ],
+  "promise/no-return-in-finally": [
+    2
+  ],
+  "promise/no-return-wrap": [
+    2,
+    {
+      "allowReject": true
+    }
+  ],
+  "promise/param-names": [
+    2
+  ],
+  "promise/valid-params": [
+    2
+  ],
+  "regexp/confusing-quantifier": [
+    1
+  ],
+  "regexp/control-character-escape": [
+    2
+  ],
+  "regexp/match-any": [
+    2
+  ],
+  "regexp/negation": [
+    2
+  ],
+  "regexp/no-contradiction-with-assertion": [
+    2
+  ],
+  "regexp/no-dupe-characters-character-class": [
+    2
+  ],
+  "regexp/no-dupe-disjunctions": [
+    2
+  ],
+  "regexp/no-empty-alternative": [
+    1
+  ],
+  "regexp/no-empty-capturing-group": [
+    2
+  ],
+  "regexp/no-empty-character-class": [
+    2
+  ],
+  "regexp/no-empty-group": [
+    2
+  ],
+  "regexp/no-empty-lookarounds-assertion": [
+    2
+  ],
+  "regexp/no-empty-string-literal": [
+    2
+  ],
+  "regexp/no-escape-backspace": [
+    2
+  ],
+  "regexp/no-extra-lookaround-assertions": [
+    2
+  ],
+  "regexp/no-invalid-regexp": [
+    2
+  ],
+  "regexp/no-invisible-character": [
+    2
+  ],
+  "regexp/no-lazy-ends": [
+    1
+  ],
+  "regexp/no-legacy-features": [
+    2
+  ],
+  "regexp/no-misleading-capturing-group": [
+    2
+  ],
+  "regexp/no-misleading-unicode-character": [
+    2
+  ],
+  "regexp/no-missing-g-flag": [
+    2
+  ],
+  "regexp/no-non-standard-flag": [
+    2
+  ],
+  "regexp/no-obscure-range": [
+    2
+  ],
+  "regexp/no-optional-assertion": [
+    2
+  ],
+  "regexp/no-potentially-useless-backreference": [
+    1
+  ],
+  "regexp/no-super-linear-backtracking": [
+    2
+  ],
+  "regexp/no-trivially-nested-assertion": [
+    2
+  ],
+  "regexp/no-trivially-nested-quantifier": [
+    2
+  ],
+  "regexp/no-unused-capturing-group": [
+    2
+  ],
+  "regexp/no-useless-assertions": [
+    2
+  ],
+  "regexp/no-useless-backreference": [
+    2
+  ],
+  "regexp/no-useless-character-class": [
+    2
+  ],
+  "regexp/no-useless-dollar-replacements": [
+    2
+  ],
+  "regexp/no-useless-escape": [
+    2
+  ],
+  "regexp/no-useless-flag": [
+    1
+  ],
+  "regexp/no-useless-lazy": [
+    2
+  ],
+  "regexp/no-useless-non-capturing-group": [
+    2
+  ],
+  "regexp/no-useless-quantifier": [
+    2
+  ],
+  "regexp/no-useless-range": [
+    2
+  ],
+  "regexp/no-useless-set-operand": [
+    2
+  ],
+  "regexp/no-useless-string-literal": [
+    2
+  ],
+  "regexp/no-useless-two-nums-quantifier": [
+    2
+  ],
+  "regexp/no-zero-quantifier": [
+    2
+  ],
+  "regexp/optimal-lookaround-quantifier": [
+    1
+  ],
+  "regexp/optimal-quantifier-concatenation": [
+    2
+  ],
+  "regexp/prefer-character-class": [
+    2
+  ],
+  "regexp/prefer-d": [
+    2
+  ],
+  "regexp/prefer-plus-quantifier": [
+    2
+  ],
+  "regexp/prefer-predefined-assertion": [
+    2
+  ],
+  "regexp/prefer-question-quantifier": [
+    2
+  ],
+  "regexp/prefer-range": [
+    2
+  ],
+  "regexp/prefer-set-operation": [
+    2
+  ],
+  "regexp/prefer-star-quantifier": [
+    2
+  ],
+  "regexp/prefer-unicode-codepoint-escapes": [
+    2
+  ],
+  "regexp/prefer-w": [
+    2
+  ],
+  "regexp/simplify-set-operations": [
+    2
+  ],
+  "regexp/sort-flags": [
+    2
+  ],
+  "regexp/strict": [
+    2
+  ],
+  "regexp/use-ignore-case": [
+    2
+  ],
+  "require-yield": [
+    2
+  ],
+  "sonarjs/no-all-duplicated-branches": [
+    2
+  ],
+  "sonarjs/no-dead-store": [
+    2
+  ],
+  "sonarjs/no-gratuitous-expressions": [
+    2
+  ],
+  "unicorn/error-message": [
+    2
   ],
   "unicorn/no-accessor-recursion": [
     2
@@ -8723,9 +9473,6 @@ exports[`resolved rules > for a vitest file 1`] = `
         "eslint-enable"
       ]
     }
-  ],
-  "@shopify/react-hooks-strict-return": [
-    2
   ],
   "@typescript-eslint/await-thenable": [
     2
@@ -8881,6 +9628,7 @@ exports[`resolved rules > for a vitest file 1`] = `
     2,
     {
       "functions": false,
+      "variables": false,
       "ignoreTypeReferences": false
     }
   ],
@@ -9155,17 +9903,6 @@ exports[`resolved rules > for a vitest file 1`] = `
   ],
   "import-x/no-self-import": [
     2
-  ],
-  "import-x/no-unassigned-import": [
-    2,
-    {
-      "allow": [
-        "**/*.css",
-        "**/*.scss",
-        "**/*.sass",
-        "**/*.less"
-      ]
-    }
   ],
   "import-x/no-useless-path-segments": [
     2
@@ -9598,9 +10335,6 @@ exports[`resolved rules > for a vitest file 1`] = `
     2
   ],
   "no-unused-private-class-members": [
-    2
-  ],
-  "no-use-extend-native/no-use-extend-native": [
     2
   ],
   "no-useless-assignment": [
@@ -10071,10 +10805,13 @@ exports[`resolved rules > for a vitest file 1`] = `
         "acc": false,
         "arg": false,
         "args": false,
+        "attrs": false,
         "db": false,
         "dev": false,
+        "dist": false,
         "doc": false,
         "docs": false,
+        "el": false,
         "env": false,
         "envs": false,
         "err": false,
@@ -10096,6 +10833,7 @@ exports[`resolved rules > for a vitest file 1`] = `
         "props": false,
         "ref": false,
         "refs": false,
+        "src": false,
         "str": false,
         "util": false,
         "utils": false,

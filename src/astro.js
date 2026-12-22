@@ -1,7 +1,7 @@
 import astro from "eslint-plugin-astro";
 import tseslint from "typescript-eslint";
 
-import { typescriptRules } from "./typescript.js";
+import { typescriptRules } from "./typescriptRules.js";
 
 /** Astro components, their accessibility checks and the set:html ban. Use after typescript. */
 const astroPreset = [
@@ -26,6 +26,8 @@ const astroPreset = [
     languageOptions: { parserOptions: { parser: tseslint.parser, projectService: false, project: true } },
     rules: {
       ...typescriptRules,
+      // import-x parses imports with the Astro parser, which prints an error for each TS or JSX file.
+      "import-x/no-cycle": "off",
       "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^Props$" }],
     },
   },
