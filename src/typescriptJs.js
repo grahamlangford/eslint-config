@@ -5,7 +5,7 @@ import { typescriptRules } from "./typescriptRules.js";
 
 /**
  * Type-aware rules for JavaScript that TypeScript checks through JSDoc. Use after
- * opinionated and scripts, whose settings suit untyped JS, and before the test presets.
+ * opinionated, whose JSDoc rules suit untyped JS, and before the test presets.
  * The tsconfig must include every linted JS file.
  */
 const typescriptJs = [

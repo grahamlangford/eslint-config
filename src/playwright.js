@@ -1,6 +1,6 @@
 import playwright from "eslint-plugin-playwright";
 
-import { devRelaxations } from "./devRelaxations.js";
+import { testRelaxations } from "./testRelaxations.js";
 
 /**
  * Default globs for Playwright specs. Re-scope as for `testFiles`.
@@ -11,14 +11,9 @@ export const playwrightFiles = ["e2e/**", "**/*.e2e.{ts,js}"];
 /** Playwright's recommended set, stricter matchers and a ban on unconditional skips. */
 const playwrightPreset = [
   {
-    ...devRelaxations,
+    ...testRelaxations,
     name: "@grahamlangford/playwright/relaxations",
     files: playwrightFiles,
-    rules: {
-      ...devRelaxations.rules,
-      "no-unsanitized/method": "off",
-      "no-unsanitized/property": "off",
-    },
   },
   {
     ...playwright.configs["flat/recommended"],

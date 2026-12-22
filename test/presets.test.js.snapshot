@@ -4259,6 +4259,9 @@ exports[`resolved rules > for a script file 1`] = `
   "@typescript-eslint/no-empty-object-type": [
     2
   ],
+  "@typescript-eslint/no-explicit-any": [
+    2
+  ],
   "@typescript-eslint/no-extra-non-null-assertion": [
     2
   ],
@@ -4278,6 +4281,9 @@ exports[`resolved rules > for a script file 1`] = `
     2
   ],
   "@typescript-eslint/no-non-null-asserted-optional-chain": [
+    2
+  ],
+  "@typescript-eslint/no-non-null-assertion": [
     2
   ],
   "@typescript-eslint/no-require-imports": [
