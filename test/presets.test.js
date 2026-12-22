@@ -52,6 +52,13 @@ const typedJs = new ESLint({
   ],
 });
 
+// Every preset in README order, with typescript-js in its place.
+const allTyped = new ESLint({
+  cwd,
+  overrideConfigFile: true,
+  overrideConfig: [...base, ...typescript, ...typescriptJs, ...allPresets.slice(base.length + typescript.length)],
+});
+
 const results = new Map();
 async function lint(file) {
   if (!results.has(file)) {
@@ -114,6 +121,23 @@ describe("presets on ESLint 10", () => {
     assert.deepEqual(messages.map((m) => [m.line, m.ruleId]), [
       [4, "@typescript-eslint/no-floating-promises"],
     ]);
+    for (const extension of ["js", "jsx", "mjs", "cjs"]) {
+      const { rules } = await typedJs.calculateConfigForFile(`src/typedBad.${extension}`);
+      assert.equal(rules["@typescript-eslint/no-floating-promises"][0], 2, extension);
+    }
+  });
+
+  it("typescript-js keeps the test and script relaxations when every preset is on", async () => {
+    for (const file of ["scripts/build.js", "src/math.test.js"]) {
+      const { rules } = await allTyped.calculateConfigForFile(file);
+      assert.equal(rules["@typescript-eslint/no-floating-promises"][0], 2, file);
+      assert.equal(rules["@typescript-eslint/no-unsafe-assignment"][0], 0, file);
+    }
+  });
+
+  it("typescript-js is a public subpath", async () => {
+    const { default: published } = await import("@grahamlangford/eslint-config/typescript-js");
+    assert.equal(published, typescriptJs);
   });
 
   it("opinionated accepts type-only JSDoc and @extends in JS files", async () => {
@@ -127,16 +151,25 @@ describe("presets on ESLint 10", () => {
   });
 
   it("opinionated checks filenames, except where a tool or package sets them", async () => {
-    const filenameCase = async (file) => {
+    const filenameRules = async (file) => {
       const [result] = await eslint.lintText("export {};\n", { filePath: file });
-      return result.messages.some((m) => m.ruleId === "unicorn/filename-case");
+      return result.messages.map((m) => m.ruleId);
     };
-    assert.equal(await filenameCase("src/two-words.js"), true);
-    for (const file of ["scripts/build-site.js", "astro-paper.config.js", ".html-validate.mjs"]) {
-      assert.equal(await filenameCase(file), false, file);
+    assert.deepEqual(await filenameRules("src/two-words.js"), ["unicorn/filename-case"]);
+    assert.deepEqual(await filenameRules("src/tmp.js"), ["unicorn/name-replacements"]);
+    for (const file of [
+      "scripts/build-site.js",
+      "astro-paper.config.js",
+      "vite.lib.config.js",
+      ".html-validate.mjs",
+    ]) {
+      assert.deepEqual(await filenameRules(file), [], file);
     }
-    const { rules } = await eslint.calculateConfigForFile("types/eslint-plugins.d.ts");
-    assert.equal(rules["unicorn/filename-case"][0], 0);
+    for (const extension of ["ts", "mts", "cts"]) {
+      const { rules } = await eslint.calculateConfigForFile(`types/tmp-dir.d.${extension}`);
+      assert.equal(rules["unicorn/filename-case"][0], 0, extension);
+      assert.equal(rules["unicorn/name-replacements"][1].checkFilenames, false, extension);
+    }
   });
 
   it("typescript allows a closure to use a later variable, but not the same scope", async () => {
@@ -184,6 +217,8 @@ describe("presets on ESLint 10", () => {
       const { rules } = await eslint.calculateConfigForFile(`.toolrc.${extension}`);
       assert.equal(rules["no-console"][0], 0, extension);
     }
+    const nested = await eslint.calculateConfigForFile("packages/app/.toolrc.mjs");
+    assert.equal(nested.rules["no-console"][0], 0);
     // Compare booleans: diffing a whole resolved config hangs a failing run.
     const isLinted = async (file) => (await eslint.calculateConfigForFile(file)) !== undefined;
     assert.equal(await isLinted("app.config.json"), false);

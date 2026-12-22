@@ -5,6 +5,18 @@ import unicorn from "eslint-plugin-unicorn";
 
 import { configFiles, jsFiles, tsFiles } from "./globs.js";
 
+const nameReplacements = {
+  replacements: {
+    acc: false, arg: false, args: false, attrs: false, db: false, dev: false, dist: false, doc: false,
+    docs: false, el: false, env: false, envs: false, err: false, ev: false, evt: false,
+    ext: false, exts: false, fn: false, i: false, j: false, mod: false,
+    num: false, obj: false, param: false, params: false, prev: false,
+    prod: false, prop: false, props: false, ref: false, refs: false,
+    src: false, str: false, util: false, utils: false, var: false, vars: false,
+  },
+  allowList: { e2e: true },
+};
+
 /**
  * Matters of taste that need no framework plugin. Put it after the framework
  * presets and before tests, playwright and scripts, which relax some of its rules.
@@ -20,18 +32,19 @@ const opinionated = [
     ...jsdoc.configs["flat/recommended-typescript-flavor-error"],
     name: "@grahamlangford/opinionated/jsdoc-js",
     files: jsFiles,
+    // Accepts @extends, which TypeScript reads, as well as @augments.
+    settings: { jsdoc: { tagNamePreference: { extends: "extends" } } },
     rules: {
       ...jsdoc.configs["flat/recommended-typescript-flavor-error"].rules,
       // In type-checked JS a tag often exists only to give the type.
       "jsdoc/require-param-description": "off",
+      "jsdoc/require-property-description": "off",
       "jsdoc/require-returns-description": "off",
     },
   },
   {
     name: "@grahamlangford/opinionated/rules",
     plugins: { "import-x": importX, jsdoc, promise, unicorn },
-    // Accepts @extends, which TypeScript reads, as well as @augments.
-    settings: { jsdoc: { tagNamePreference: { extends: "extends" } } },
     rules: {
       complexity: ["error", 15],
       "max-depth": ["error", 4],
@@ -49,20 +62,7 @@ const opinionated = [
       "import-x/no-anonymous-default-export": "error",
 
       "unicorn/filename-case": ["error", { cases: { camelCase: true, pascalCase: true } }],
-      "unicorn/name-replacements": [
-        "error",
-        {
-          replacements: {
-            acc: false, arg: false, args: false, attrs: false, db: false, dev: false, dist: false, doc: false,
-            docs: false, el: false, env: false, envs: false, err: false, ev: false, evt: false,
-            ext: false, exts: false, fn: false, i: false, j: false, mod: false,
-            num: false, obj: false, param: false, params: false, prev: false,
-            prod: false, prop: false, props: false, ref: false, refs: false,
-            src: false, str: false, util: false, utils: false, var: false, vars: false,
-          },
-          allowList: { e2e: true },
-        },
-      ],
+      "unicorn/name-replacements": ["error", nameReplacements],
 
       // Function and parameter names should explain themselves; JSDoc is optional.
       "jsdoc/require-jsdoc": "off",
@@ -89,7 +89,10 @@ const opinionated = [
     // Tools and the packages being declared choose these names.
     name: "@grahamlangford/opinionated/fixed-names",
     files: [...configFiles, "**/*.d.{ts,mts,cts}"],
-    rules: { "unicorn/filename-case": "off" },
+    rules: {
+      "unicorn/filename-case": "off",
+      "unicorn/name-replacements": ["error", { ...nameReplacements, checkFilenames: false }],
+    },
   },
 ];
 

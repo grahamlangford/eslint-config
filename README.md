@@ -108,7 +108,7 @@ The default globs are exported as `testFiles` from `/tests`, `playwrightFiles` f
 - `/react` and `/node` set globals for ordinary source files. `/astro` and `/playwright` set them only for their own files, and `/tests-vitest` sets only Vitest's. In other plain JavaScript, `no-undef` reports names such as `document` and `fetch`, so set `languageOptions.globals` from the `globals` package.
 - `/tests-vitest` needs TypeScript 6, because `@vitest/eslint-plugin` requires it.
 - `/scripts` also matches TypeScript config files such as `vite.config.ts`, which need `/typescript` to parse.
-- `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig. If yours are type-checked, add `/typescript-js`. Every JS file ESLint lints, `eslint.config.js` included, must then be in the tsconfig with `allowJs` on, or it fails to parse.
+- `/typescript` gives plain `.js` files no type-aware rules, because they usually sit outside the tsconfig. If yours are type-checked, add `/typescript-js`. Every JS file ESLint lints, `eslint.config.js` included, must then be in the tsconfig with `allowJs` on, or it fails to parse. `include` wildcards skip dotfiles, so list files such as `.prettierrc.mjs` by name.
 - Formatting is the project's job. If a project adds formatting rules, it can put `eslint-config-prettier` last itself.
 
 ## Development
