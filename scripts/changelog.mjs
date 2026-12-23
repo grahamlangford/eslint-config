@@ -10,7 +10,7 @@ import { text } from "node:stream/consumers";
  */
 export function toBullets(generated) {
   const entry =
-    /^\* (?<title>.+) by @\S+ in (?<url>https:\/\/\S+\/pull\/(?<number>\d+))$/gmu;
+    /^\* (?<title>.+) by @.+ in (?<url>https:\/\/\S+\/pull\/(?<number>\d+))$/gmu;
 
   return Array.from(
     generated.matchAll(entry),

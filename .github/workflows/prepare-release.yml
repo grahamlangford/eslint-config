@@ -51,10 +51,14 @@ jobs:
         env:
           VERSION: ${{ steps.bump.outputs.version }}
         run: |
+          gh auth setup-git
           branch="release-v$VERSION"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "::error::$branch already exists. Delete it to prepare v$VERSION again."
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          gh auth setup-git
           git switch -c "$branch"
           git commit -m "Release v$VERSION" -- package.json CHANGELOG.md
           git push origin "$branch"

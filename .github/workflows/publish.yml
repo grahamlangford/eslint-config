@@ -16,6 +16,7 @@ jobs:
   pack:
     # Installs no dependencies, so none of their code can change the package that gets published.
     name: Pack
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

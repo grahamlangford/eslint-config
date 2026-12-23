@@ -42,6 +42,10 @@ jobs:
           fi
           if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
             echo "$tag already exists, so there is nothing to release."
+            # Re-running every job after a failed dispatch still has to publish.
+            if [ "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA" ]; then
+              echo "tag=$tag" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           node scripts/changelog.mjs notes "${tag#v}" > "$RUNNER_TEMP/notes.md"
@@ -49,7 +53,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   publish:
-    # A separate job, so re-running a failed dispatch doesn't stop at the tag that already exists.
+    # A separate job, so the one that runs repo code can't start workflows.
     name: Start publishing
     needs: release
     if: needs.release.outputs.tag != ''
