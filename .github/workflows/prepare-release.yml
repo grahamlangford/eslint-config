@@ -58,7 +58,7 @@ jobs:
           git switch -c "$branch"
           git commit -m "Release v$VERSION" -- package.json CHANGELOG.md
           git push origin "$branch"
-          # A person opens the PR, because CI doesn't run on one opened with the workflow's token.
+          # A person opens the PR, because CI on one opened with the workflow's token waits for approval.
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1&title=Release+v$VERSION"
           echo "[Open the pull request for v$VERSION]($url), then edit CHANGELOG.md there if the notes need it." >> "$GITHUB_STEP_SUMMARY"
           echo "::notice::Open the pull request: $url"

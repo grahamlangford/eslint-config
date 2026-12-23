@@ -45,7 +45,7 @@ export function readSection(changelog, version) {
     .split(/^## /mu)
     .slice(1)
     .find((candidate) => candidate.split("\n", 1)[0].trim() === version);
-  const notes = section?.slice(section.indexOf("\n")).trim();
+  const notes = section?.split("\n").slice(1).join("\n").trim();
   if (!notes) {
     throw new Error(`CHANGELOG.md has no notes for ${version}`);
   }

@@ -1,13 +1,43 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { it } from "node:test";
+import { fileURLToPath } from "node:url";
 import { addSection, readSection, toBullets } from "../scripts/changelog.mjs";
 
-const changelog = "# Changelog\n\nIntro.\n\n## 0.1.0\n\n- First release\n";
+const intro = "# Changelog\n\n### About\n\nIntro.\n\n";
+const releases =
+  "## 0.1.1\n\n### Fixes\n\n- Fix a rule\n\n## 0.1.0 \n\n- First release\n";
+const changelog = `${intro}${releases}`;
+const script = fileURLToPath(
+  new URL("../scripts/changelog.mjs", import.meta.url),
+);
+
+/**
+ * Run the script in a scratch directory that has its own changelog.
+ * @param {string[]} commandArguments The command and version.
+ * @param {string} input What the script reads from stdin.
+ * @returns {{ status: number | null, stdout: string, changelog: string }} The result and the changelog afterwards.
+ */
+function runScript(commandArguments, input = "") {
+  const cwd = mkdtempSync(join(tmpdir(), "changelog-"));
+  const file = join(cwd, "CHANGELOG.md");
+  writeFileSync(file, changelog);
+  const { status, stdout } = spawnSync(
+    process.execPath,
+    [script, ...commandArguments],
+    { cwd, input, encoding: "utf8" },
+  );
+
+  return { status, stdout, changelog: readFileSync(file, "utf8") };
+}
 
 it("turns generated notes into bullets without mentions or contributor lists", () => {
   const generated = `## What's Changed
 * Fix a rule by @someone in https://github.com/o/r/pull/12
-* Bump a by b by @dependabot[bot] in https://github.com/o/r/pull/13
+* Bump @o/a from 1 to 2 by @dependabot[bot] in https://github.com/o/r/pull/13
 
 ## New Contributors
 * @someone made their first contribution in https://github.com/o/r/pull/12
@@ -16,25 +46,45 @@ it("turns generated notes into bullets without mentions or contributor lists", (
 
   assert.equal(
     toBullets(generated),
-    "- Fix a rule ([#12](https://github.com/o/r/pull/12))\n- Bump a by b ([#13](https://github.com/o/r/pull/13))",
+    "- Fix a rule ([#12](https://github.com/o/r/pull/12))\n- Bump @o/a from 1 to 2 ([#13](https://github.com/o/r/pull/13))",
   );
 });
 
-it("adds a release above the previous one and reads each back", () => {
-  const updated = addSection(changelog, "0.1.1", "- Fix a rule");
-
+it("adds a release above every earlier one", () => {
   assert.equal(
-    updated,
-    "# Changelog\n\nIntro.\n\n## 0.1.1\n\n- Fix a rule\n\n## 0.1.0\n\n- First release\n",
+    addSection(changelog, "0.1.2", "- Add a rule"),
+    `${intro}## 0.1.2\n\n- Add a rule\n\n${releases}`,
   );
-  assert.equal(readSection(updated, "0.1.1"), "- Fix a rule");
-  assert.equal(readSection(updated, "0.1.0"), "- First release");
+  assert.throws(
+    () => addSection(intro, "0.1.2", "- Add a rule"),
+    /no release sections/u,
+  );
+});
+
+it("reads one release, including its subheadings", () => {
+  assert.equal(readSection(changelog, "0.1.1"), "### Fixes\n\n- Fix a rule");
+  assert.equal(readSection(changelog, "0.1.0"), "- First release");
 });
 
 it("refuses a version with no notes", () => {
   assert.throws(() => readSection(changelog, "0.1"), /no notes for 0\.1/u);
-  assert.throws(
-    () => readSection("## 0.1.1\n\n## 0.1.0\n\n- First\n", "0.1.1"),
-    /no notes for 0\.1\.1/u,
-  );
+  for (const empty of ["## 0.1.1\n\n## 0.1.0\n\n- First\n", "## 0.1.1"]) {
+    assert.throws(() => readSection(empty, "0.1.1"), /no notes for 0\.1\.1/u);
+  }
+});
+
+it("updates and prints the changelog from the command line", () => {
+  const generated = "* Add a rule by @someone in https://github.com/o/r/pull/9";
+  const added = runScript(["add", "0.1.2"], generated);
+
+  assert.equal(added.status, 0);
+  assert.match(added.changelog, /## 0\.1\.2\n\n- Add a rule \(\[#9\]/u);
+  assert.equal(runScript(["notes", "0.1.0"]).stdout, "- First release\n");
+});
+
+it("fails without touching the changelog when nothing has merged", () => {
+  const result = runScript(["add", "0.1.2"]);
+
+  assert.equal(result.status, 1);
+  assert.equal(result.changelog, changelog);
 });
