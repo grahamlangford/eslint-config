@@ -36,8 +36,8 @@ function runScript(commandArguments, input = "") {
 
 it("turns generated notes into bullets without mentions or contributor lists", () => {
   const generated = `## What's Changed
-* Fix a rule by @someone with @Copilot in https://github.com/o/r/pull/12
-* Bump @o/a from 1 to 2 by hand by @dependabot[bot] in https://github.com/o/r/pull/13
+* Fix a rule by @someone, @other and @Copilot in https://github.com/o/r/pull/12
+* Bump @o/a from 1 to 2 by @hand by @dependabot[bot] in https://github.com/o/r/pull/13
 
 ## New Contributors
 * @someone made their first contribution in https://github.com/o/r/pull/12
@@ -46,7 +46,7 @@ it("turns generated notes into bullets without mentions or contributor lists", (
 
   assert.equal(
     toBullets(generated),
-    "- Fix a rule ([#12](https://github.com/o/r/pull/12))\n- Bump @o/a from 1 to 2 by hand ([#13](https://github.com/o/r/pull/13))",
+    "- Fix a rule ([#12](https://github.com/o/r/pull/12))\n- Bump @o/a from 1 to 2 by @hand ([#13](https://github.com/o/r/pull/13))",
   );
 });
 
@@ -86,6 +86,7 @@ it("updates and prints the changelog from the command line", () => {
     runScript(["notes", "0.1.1"]).stdout,
     "### Fixes\n\n- Fix a rule\n",
   );
+  assert.equal(runScript(["notes", "0.1.0"]).stdout, "- First release\n");
 });
 
 it("fails without touching the changelog when nothing has merged", () => {
