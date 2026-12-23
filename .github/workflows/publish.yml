@@ -6,6 +6,7 @@ on:
   push:
     # No prereleases: npm would need a dist-tag other than latest for them.
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch: # release.yml runs this on the tag it creates
 
 concurrency:
   group: ${{ github.workflow }}

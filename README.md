@@ -135,9 +135,9 @@ dir=$(mktemp -d) && pnpm pack --pack-destination "$dir" && node scripts/consumer
 
 ### Releasing
 
-1. In a PR, set the new version in `package.json` and describe it in `CHANGELOG.md`.
-2. Once it's merged, tag that commit on `main` and push the tag, for example `git tag v0.1.1 && git push origin v0.1.1`.
-3. `.github/workflows/publish.yml` checks the package and stages it on npm.
+1. Run the [Prepare release](https://github.com/grahamlangford/eslint-config/actions/workflows/prepare-release.yml) workflow on `main` and pick `patch`, `minor` or `major`. It pushes a branch with the new version and a changelog section listing the merged PRs.
+2. Open the PR from the link in the run's summary, rewrite the changelog section if it needs it, and merge.
+3. `release.yml` tags the merge and creates a GitHub release from that section. `publish.yml` then checks the package and, once you approve the `npm` deployment, stages it on npm.
 4. With npm 11.15 or later, find the stage ID with `npm stage list`, then run `npm stage download <stage-id>` and check that the files are what you expect.
 5. Approve it with 2FA in the Staged Packages tab on npmjs.com, or with `npm stage approve <stage-id>`. Nobody can install it until then.
 
