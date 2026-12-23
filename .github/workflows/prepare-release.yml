@@ -1,0 +1,68 @@
+name: Prepare release
+run-name: Prepare ${{ inputs.bump }} release
+
+permissions: {}
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version to increase
+        type: choice
+        options: [patch, minor, major]
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Push the release branch
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push the branch and generate notes
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Bump the version and changelog
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          previous=$(jq -r .version package.json)
+          npm version "$BUMP" --no-git-tag-version
+          version=$(jq -r .version package.json)
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="v$version" -f target_commitish="$GITHUB_SHA" -f previous_tag_name="v$previous" \
+            --jq .body > "$RUNNER_TEMP/notes.md"
+          node scripts/changelog.mjs add "$version" < "$RUNNER_TEMP/notes.md"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Push the branch
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          gh auth setup-git
+          branch="release-v$VERSION"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "::error::$branch already exists. Delete it to prepare v$VERSION again."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Release v$VERSION" -- package.json CHANGELOG.md
+          git push origin "$branch"
+          # A person opens the PR, because CI on one opened with the workflow's token waits for approval.
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1&title=Release+v$VERSION"
+          echo "[Open the pull request for v$VERSION]($url), then edit CHANGELOG.md there if the notes need it." >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Open the pull request: $url"
